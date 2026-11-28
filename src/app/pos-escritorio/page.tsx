@@ -481,6 +481,86 @@ export default function PosEscritorioPage() {
           })}
         </div>
       </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: POS ESCRITORIO */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Experiencias de Mostrador
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Comercios que cobran todos los días con ADREV POS
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            Negocios que necesitaban velocidad extrema y no depender del Wi-Fi para seguir atendiendo.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Fiambrería y Quesería */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Fiambrería & Lácteos Don Bosco</h4>
+                <span className="text-xs text-muted-foreground">Comercio de mostrador con productos pesables</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                PC Mostrador
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "En la fiambrería no podés esperar 5 segundos a que cargue una página web mientras tenés 4 personas esperando. El programa abre en el acto, pongo los gramos de queso o jamón, calcula el total y saca el ticket al instante."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Punto más valorado:</span>
+              <strong className="text-primary">Cobro rápido por gramo/kilo sin demoras</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                G
+              </div>
+              <div>
+                <strong className="text-foreground block">Gustavo R.</strong>
+                <span>Encargado de Local · Morón</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Minimercado y Almacén */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Minimercado La Esquina</h4>
+                <span className="text-xs text-muted-foreground">Venta minorista y artículos de almacén</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Licencia Definitiva
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Se nos cortó internet dos días seguidos por un problema en la zona y nosotros seguimos cobrando como si nada. La función del semáforo de stock nos avisa en rojo cuando quedan menos de 4 artículos y no nos quedamos sin mercadería."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Punto más valorado:</span>
+              <strong className="text-primary">Cero dependencia de internet</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                E
+              </div>
+              <div>
+                <strong className="text-foreground block">Elena S.</strong>
+                <span>Propietaria · San Justo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

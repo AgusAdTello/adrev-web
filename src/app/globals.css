@@ -3,76 +3,75 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9711 0.0074 80.7211);
-  --foreground: oklch(0.24 0.02 150);
-  --card: oklch(0.995 0 0);
-  --card-foreground: oklch(0.24 0.02 150);
-  --popover: oklch(0.995 0 0);
-  --popover-foreground: oklch(0.24 0.02 150);
-  --primary: oklch(0.5234 0.1347 144.1672);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.93 0.015 145);
-  --secondary-foreground: oklch(0.28 0.03 145);
-  --muted: oklch(0.92 0.01 145);
-  --muted-foreground: oklch(0.48 0.03 150);
-  --border: oklch(0.88 0.015 145);
-  --ring: oklch(0.5234 0.1347 144.1672);
-
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius: 1.25rem;
+  /* MODO CLARO - Bordó profundo sobrio sobre gris perla neutro */
+  --background: #f8f8fa;
+  --foreground: #121215;
+  --card: #ffffff;
+  --card-border: rgba(18, 18, 21, 0.08);
+  --primary: #881337; /* Bordó profundo */
+  --primary-glow: rgba(136, 19, 55, 0.12);
+  --muted: #52525b;
+  --secondary: #ececf0;
+  --border: rgba(18, 18, 21, 0.1);
+  --font-sans: var(--font-poppins), sans-serif;
 }
 
 .dark {
-  --background: oklch(0.1822 0 0);
-  --foreground: oklch(0.95 0.01 150);
-  --card: oklch(0.215 0.008 150);
-  --card-foreground: oklch(0.95 0.01 150);
-  --popover: oklch(0.215 0.008 150);
-  --popover-foreground: oklch(0.95 0.01 150);
-  --primary: oklch(0.6731 0.1624 144.2083);
-  --primary-foreground: oklch(0.15 0.04 145);
-  --secondary: oklch(0.26 0.01 150);
-  --secondary-foreground: oklch(0.95 0.01 150);
-  --muted: oklch(0.25 0.01 150);
-  --muted-foreground: oklch(0.70 0.02 150);
-  --border: oklch(0.28 0.01 150);
-  --ring: oklch(0.6731 0.1624 144.2083);
+  /* MODO OSCURO - Negro carbón neutro profundo con acento Bordó / Vino Oscuro */
+  --background: #08080a; /* Carbón profundo neutro (cero marrón) */
+  --foreground: #f4f4f6;
+  --card: rgba(18, 18, 22, 0.85); /* Superficie oscura neutra */
+  --card-border: rgba(255, 255, 255, 0.07);
+  --primary: #be123c; /* Bordó / Carmesí técnico de alto contraste */
+  --primary-glow: rgba(190, 18, 60, 0.22);
+  --muted: #a1a1aa;
+  --secondary: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.09);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-
-  --font-sans: var(--font-sans);
-  --radius-xl: var(--radius);
-  --radius-2xl: calc(var(--radius) + 0.5rem);
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-@layer base {
-  * {
-    border-color: var(--border);
-  }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    min-height: 100vh;
-  }
+/* Cuadrícula técnica sutil estilo tweakcn */
+.bg-tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
-/* Animaciones y Efectos estilo Cobrando.app */
+:root:not(.dark) .bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.mask-radial-hero {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
+}
+
+/* Efectos de profundidad con bordó difuso */
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-glow {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 50px -15px var(--primary-glow);
+}
+
+/* Animación Marquee continua */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -81,18 +80,9 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 25s linear infinite;
+  animation: marquee 26s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: float-slow 4s ease-in-out infinite;
 }

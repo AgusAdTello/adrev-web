@@ -373,6 +373,86 @@ _Hola Agustín! Vi la plataforma web de ADREV y quiero anotarme en la lista de e
           </div>
         </div>
       </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: POS WEB */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Casos de Uso en la Nube
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Dueños que controlan su local desde el celular
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            La tranquilidad de entrar desde cualquier dispositivo y saber exactamente cuánto dinero hay en la caja.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Kiosco y Polirrubro */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Polirrubro & Kiosco Central</h4>
+                <span className="text-xs text-muted-foreground">Atención en 2 turnos con empleados</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Cloud Activo
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "No estoy todo el día en el local. Con el sistema web abro el celular desde mi casa y veo cuántas ventas se hicieron en el turno mañana y el turno tarde. El cierre de caja diario cuadró desde el primer día."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Beneficio principal:</span>
+              <strong className="text-primary">Control de caja y turnos desde el teléfono</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                D
+              </div>
+              <div>
+                <strong className="text-foreground block">Diego M.</strong>
+                <span>Comerciante · CABA</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Dietética y Almacén Natural */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Dietética Raíces Verdes</h4>
+                <span className="text-xs text-muted-foreground">Venta por mayor y menor en mostrador</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Plan Comercio
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "La libreta de fiado digital es genial. Antes teníamos un cuaderno con hojas sueltas que a veces se perdían. Ahora busco el nombre del cliente, le cargo lo que se llevó y cuando viene a pagar me muestra el saldo exacto."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Beneficio principal:</span>
+              <strong className="text-primary">Fin de las anotaciones en papel</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                V
+              </div>
+              <div>
+                <strong className="text-foreground block">Valeria P.</strong>
+                <span>Dueña · Ramos Mejía</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

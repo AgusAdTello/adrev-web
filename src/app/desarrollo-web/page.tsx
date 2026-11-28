@@ -306,6 +306,86 @@ export default function DesarrolloWebPage() {
           </div>
         </div>
       </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: DESARROLLO WEB */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Casos Reales y Resultados
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Negocios que ya venden con nuestros catálogos web
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            Mirá cómo distribuidoras y comercios reemplazaron los PDFs pesados por catálogos interactivos con pedido por WhatsApp.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Distribuidora Fratelli */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Distribuidora Fratelli</h4>
+                <span className="text-xs text-muted-foreground">Distribuidora gastronómica (+739 artículos)</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                En Producción
+              </span>
+            </div>
+            
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Teníamos una lista en PDF de 30 hojas que nadie quería leer en el celular. Los clientes nos llamaban todo el día para pedir precios. Con el catálogo web, los clientes eligen lo que quieren y nos mandan el pedido cerrado al WhatsApp. Nos ahorró más de 3 horas de atención por día."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Resultado medible:</span>
+              <strong className="text-primary">+45% de pedidos recibidos por WhatsApp</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                M
+              </div>
+              <div>
+                <strong className="text-foreground block">Martín F.</strong>
+                <span>Responsable de Ventas · Buenos Aires</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Almacén y Distribución Mayorista */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Distribuidora San Cayetano</h4>
+                <span className="text-xs text-muted-foreground">Artículos de limpieza y comestibles</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Catálogo Activo
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Lo que más me sirvió es que actualizo los precios desde mi planilla de Excel y en 10 segundos la web ya tiene los precios nuevos. El sistema de precios por cantidad hace que los clientes compren más para llegar al descuento."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Resultado medible:</span>
+              <strong className="text-primary">Actualización de 400 precios en 1 clic</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                C
+              </div>
+              <div>
+                <strong className="text-foreground block">Carlos D.</strong>
+                <span>Dueño · Zona Oeste</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

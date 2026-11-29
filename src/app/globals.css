@@ -3,86 +3,122 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* MODO CLARO - Bordó profundo sobrio sobre gris perla neutro */
-  --background: #f8f8fa;
-  --foreground: #121215;
+  /* MODO CLARO */
+  --background: #f8faf9;
+  --foreground: #111815;
   --card: #ffffff;
-  --card-border: rgba(18, 18, 21, 0.08);
-  --primary: #881337; /* Bordó profundo */
-  --primary-glow: rgba(136, 19, 55, 0.12);
-  --muted: #52525b;
-  --secondary: #ececf0;
-  --border: rgba(18, 18, 21, 0.1);
-  --font-sans: var(--font-poppins), sans-serif;
+  --card-foreground: #111815;
+  --popover: #ffffff;
+  --popover-foreground: #111815;
+  --primary: #006239;
+  --primary-hover: #004f2e;
+  --primary-foreground: #ffffff;
+  --brand-text: #006239;
+  --secondary: #edf2ef;
+  --secondary-foreground: #182620;
+  --muted: #eef2f0;
+  --muted-foreground: #4b5c54;
+  --accent: #e3efe9;
+  --accent-foreground: #004f2e;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #dce5e0;
+  --input: #dce5e0;
+  --ring: #006239;
 }
 
 .dark {
-  /* MODO OSCURO - Negro carbón neutro profundo con acento Bordó / Vino Oscuro */
-  --background: #08080a; /* Carbón profundo neutro (cero marrón) */
-  --foreground: #f4f4f6;
-  --card: rgba(18, 18, 22, 0.85); /* Superficie oscura neutra */
-  --card-border: rgba(255, 255, 255, 0.07);
-  --primary: #be123c; /* Bordó / Carmesí técnico de alto contraste */
-  --primary-glow: rgba(190, 18, 60, 0.22);
-  --muted: #a1a1aa;
-  --secondary: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.09);
+  /* MODO OSCURO */
+  --background: #090b0a;
+  --foreground: #f2f5f3;
+  --card: #111513;
+  --card-foreground: #f2f5f3;
+  --popover: #111513;
+  --popover-foreground: #f2f5f3;
+  --primary: #006239;
+  --primary-hover: #007a47;
+  --primary-foreground: #ffffff;
+  --brand-text: #20b476;
+  --secondary: #181f1c;
+  --secondary-foreground: #e6eeea;
+  --muted: #151b18;
+  --muted-foreground: #9aa8a1;
+  --accent: #0d2b1e;
+  --accent-foreground: #d1fae5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #232d28;
+  --input: #232d28;
+  --ring: #006239;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-libre-baskerville), Georgia, serif;
 }
 
-/* Cuadrícula técnica sutil estilo tweakcn */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Cuadrícula sutil para el fondo del encabezado */
 .bg-tech-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-}
-
-:root:not(.dark) .bg-tech-grid {
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    );
 }
 
 .mask-radial-hero {
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
-}
-
-/* Efectos de profundidad con bordó difuso */
-.glass-panel {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.glass-panel-glow {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 0 50px -15px var(--primary-glow);
-}
-
-/* Animación Marquee continua */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 26s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 25%,
+    black 25%,
+    transparent 85%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 25%,
+    black 25%,
+    transparent 85%
+  );
 }

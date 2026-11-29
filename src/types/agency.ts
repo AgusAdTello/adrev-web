@@ -1,6 +1,11 @@
 export type Currency = "ARS" | "USD";
 export type ThemeMode = "dark" | "light";
 
+export interface NavLinkItem {
+  href: string;
+  label: string;
+}
+
 export interface WebPlan {
   id: string;
   tier: string;

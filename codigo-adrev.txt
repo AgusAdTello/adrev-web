@@ -1,0 +1,3233 @@
+===== src/app/casos-exito/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  Sparkles,
+  ExternalLink,
+  CheckCircle2,
+  Zap,
+  Layers,
+  Monitor,
+  Globe,
+  Database,
+  FileSpreadsheet,
+  Receipt,
+  Scale,
+  ShieldCheck,
+  ArrowRight,
+  TrendingUp,
+} from "lucide-react";
+
+export default function CasosExitoPage() {
+  const { formatPrice } = useApp();
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-20">
+      
+      {/* 1. ENCABEZADO */}
+      <section className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-black mb-4 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>PORTFOLIO TÉCNICO & CASOS DE ESTUDIO</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          Soluciones de software puestas a prueba en el mercado real
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          No mostramos maquetas ficticias. Estos son proyectos reales diseñados y construidos bajo la ingeniería de <strong className="text-foreground">{brandConfig.brand.name}</strong>, resolviendo problemas de alta demanda operativa.
+        </p>
+      </section>
+
+      {/* 2. CASO INSIGNIA 1: DISTRIBUIDORA FRATELLI B2B */}
+      <section className="bg-card border-2 border-primary/30 rounded-3xl p-7 sm:p-10 shadow-xl space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary">
+              <Globe className="w-4 h-4" />
+              <span>E-Commerce Mayorista B2B · En Producción</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black mt-1">
+              Distribuidora Fratelli: Catálogo Masivo con Doble Lista
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Distribuidora de productos alimenticios, fiambres, quesos y congelados para comercios gastronómicos.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-secondary text-primary border border-border">
+              +739 Artículos
+            </span>
+            <a
+              href="https://fratellidistribuidora2.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground font-black text-xs px-4 py-2 rounded-xl hover:opacity-90 transition-opacity shadow-sm"
+            >
+              <span>Ver Web en Vivo</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <h3 className="font-black text-base text-foreground">El Desafío Comercial:</h3>
+            <p>
+              El cliente enviaba semanalmente listas de precios en formato PDF de más de 60 páginas que resultaban incómodas para los almacenes y pizzerías al comprar desde el celular. Necesitaban un catálogo veloz, categorizado por rubros y con pedido estructurado a WhatsApp sin comisiones por transacción.
+            </p>
+
+            <h3 className="font-black text-base text-foreground pt-2">Solución de Ingeniería Aplicada:</h3>
+            <ul className="space-y-2 text-foreground font-medium">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span>
+                  <strong>Doble Motor de Precios:</strong> Descuento automático a precio mayorista (<code>X CANT P2</code>) al alcanzar el mínimo de bultos configurado o precio unitario (<code>X UNID P1</code>).
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span>
+                  <strong>Soporte para Pesables por Balanza:</strong> Los quesos y fiambres al peso viajan en el pedido indicando la cotización sujeta a pesaje exacto en depósito.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span>
+                  <strong>Panel /admin con Sincronización Excel:</strong> Actualización masiva de precios arrastrando la planilla o mediante Google Sheets en vivo en 10 segundos.
+                </span>
+              </li>
+            </ul>
+
+            <div className="grid grid-cols-3 gap-3 pt-3">
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <Zap className="w-4 h-4 text-primary mb-1" />
+                <div className="font-black text-sm text-foreground">&lt; 0.2s</div>
+                <div className="text-[10px] text-muted-foreground">Búsqueda Instantánea</div>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <FileSpreadsheet className="w-4 h-4 text-primary mb-1" />
+                <div className="font-black text-sm text-foreground">Excel Sync</div>
+                <div className="text-[10px] text-muted-foreground">0 Código para el Dueño</div>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <Scale className="w-4 h-4 text-primary mb-1" />
+                <div className="font-black text-sm text-foreground">Pesables</div>
+                <div className="text-[10px] text-muted-foreground">Control por Kilo</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 bg-secondary/30 border border-border rounded-2xl p-6 space-y-4">
+            <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest block">
+              FICHA TÉCNICA DEL PROYECTO
+            </span>
+            <div className="space-y-2.5 text-xs">
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Cliente:</span>
+                <span className="font-bold text-foreground">Distribuidora Fratelli</span>
+              </div>
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Stack Tecnológico:</span>
+                <span className="font-bold text-foreground">Next.js 16, TypeScript, Tailwind</span>
+              </div>
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Volumen de Artículos:</span>
+                <span className="font-bold text-foreground">739 ítems en producción</span>
+              </div>
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Integración Comercial:</span>
+                <span className="font-bold text-foreground">WhatsApp API estructurado</span>
+              </div>
+              <div className="flex justify-between pt-1">
+                <span className="text-muted-foreground">Nivel de Servicio:</span>
+                <span className="font-bold text-primary">Nivel 3 · Catálogo B2B Marca Blanca</span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <Link
+                href="/cotizador-web"
+                className="w-full bg-secondary hover:bg-secondary/80 border border-border text-foreground font-black text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Cotizar Catálogo Similar</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CASO 2: SOFTWARE POS ESCRITORIO (TAURI + SQLITE) */}
+      <section className="bg-card border border-border rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-500">
+              <Monitor className="w-4 h-4" />
+              <span>Software de Escritorio · Windows Nativo</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black mt-1">
+              ADREV POS Desktop: Punto de Venta Local con Auditoría
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Sistema de control de stock y facturación para comercios minoristas y fiambrerías.
+            </p>
+          </div>
+
+          <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
+            100% Offline (SQLite)
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <h3 className="font-black text-base text-foreground">Arquitectura Sin Fricción de Conectividad:</h3>
+            <p>
+              Diseñado con el motor nativo de <strong>Tauri (Rust)</strong> y una base de datos <strong>SQLite local</strong>. A diferencia de las plataformas web tradicionales, este software permite continuar operando el mostrador sin ninguna interrupción, incluso si se corta internet o la red eléctrica local.
+            </p>
+
+            <ul className="space-y-2 text-foreground font-medium">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Caja Negra de Movimientos:</strong> Registro inalterable de auditoría que guarda cada venta, ajuste o eliminación con nombre de cajero, hora y fecha.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Emisión de Tickets PDF Membretados:</strong> Generación instantánea de tickets y comprobantes con logotipo comercial personalizado.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Semáforo de Alertas:</strong> Alerta visual cuando un artículo baja de 4 unidades para reposición inmediata.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5 bg-secondary/30 border border-border rounded-2xl p-6 space-y-4">
+            <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest block">
+              ESPECIFICACIONES DE RENDIMIENTO
+            </span>
+            <div className="space-y-2.5 text-xs">
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Tiempo de Arranque:</span>
+                <span className="font-bold text-foreground">&lt; 0.8 segundos</span>
+              </div>
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Consumo de Memoria RAM:</span>
+                <span className="font-bold text-foreground">&lt; 45 MB (vs 300MB de Electron)</span>
+              </div>
+              <div className="flex justify-between border-b border-border/60 pb-2">
+                <span className="text-muted-foreground">Reportes Exportables:</span>
+                <span className="font-bold text-foreground">Excel .xlsx y PDF membretado</span>
+              </div>
+              <div className="flex justify-between pt-1">
+                <span className="text-muted-foreground">Disponibilidad de Licencia:</span>
+                <span className="font-bold text-amber-500">Definitiva (Pago Único) o Mensual</span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <Link
+                href="/pos-escritorio"
+                className="w-full bg-secondary hover:bg-secondary/80 border border-border text-foreground font-black text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Probar Simulador de Mostrador</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. BANNER DE CIERRE: ¿TENÉS UN PROYECTO EN MENTE? */}
+      <section className="bg-card border-2 border-primary/30 rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-6">
+        <h2 className="text-2xl sm:text-4xl font-black">
+          ¿Querés digitalizar las ventas de tu comercio o distribuidora?
+        </h2>
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+          Evaluamos la infraestructura de tu negocio y te entregamos una propuesta técnica con plazos exactos y presupuestos cerrados.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/cotizador-web"
+            className="bg-primary text-primary-foreground font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl hover:opacity-90 transition-opacity shadow-md"
+          >
+            Calcular Presupuesto Online
+          </Link>
+          <a
+            href={`https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
+              "Hola ADREV! Vi los casos de éxito de Fratelli y POS Desktop en la web y quiero consultar para mi negocio."
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="bg-card hover:bg-secondary border border-border font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition-colors"
+          >
+            Hablar Directo por WhatsApp
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+===== src/app/cotizador-web/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  Calculator,
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+  MessageCircle,
+  ShieldCheck,
+  Zap,
+  Layers,
+  HelpCircle,
+  RefreshCw,
+} from "lucide-react";
+
+export default function CotizadorWebPage() {
+  const { formatPrice } = useApp();
+
+  // Estados de la calculadora
+  const [selectedPlanId, setSelectedPlanId] = useState<string>("b2b-whitelabel");
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([
+    "mod-sheets",
+    "mod-dual-price",
+  ]);
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [clientType, setClientType] = useState<"pyme" | "mayorista" | "corporativo">("mayorista");
+
+  // Plan base seleccionado
+  const currentPlan =
+    brandConfig.webPlans.find((p) => p.id === selectedPlanId) ||
+    brandConfig.webPlans[2];
+
+  // Alternar módulos adicionales
+  const toggleAddon = (id: string) => {
+    setSelectedAddons((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  // Cálculo de totales
+  const addonsTotalARS = selectedAddons.reduce((acc, addonId) => {
+    const mod = brandConfig.addonModules.find((m) => m.id === addonId);
+    return acc + (mod ? mod.priceARS : 0);
+  }, 0);
+
+  const addonsTotalUSD = selectedAddons.reduce((acc, addonId) => {
+    const mod = brandConfig.addonModules.find((m) => m.id === addonId);
+    return acc + (mod ? mod.priceUSD : 0);
+  }, 0);
+
+  const subtotalARS = currentPlan.priceARS + addonsTotalARS;
+  const subtotalUSD = currentPlan.priceUSD + addonsTotalUSD;
+
+  // Descuento del 20% si elige el plan anual
+  const discountMultiplier = billingCycle === "annual" ? 0.8 : 1;
+  const totalARS = Math.round(subtotalARS * discountMultiplier);
+  const totalUSD = Math.round(subtotalUSD * discountMultiplier);
+
+  // Estimación de anticipo inicial (50%)
+  const advanceARS = Math.round(totalARS * 0.5);
+  const advanceUSD = Math.round(totalUSD * 0.5);
+
+  // Armado del mensaje estructurado para WhatsApp
+  const addonsSelectedNames = selectedAddons
+    .map((id) => brandConfig.addonModules.find((m) => m.id === id)?.name)
+    .filter(Boolean);
+
+  const waText = `👋 *SOLICITUD DE COTIZACIÓN WEB - ADREV*
+---------------------------------------
+🏢 *Tipo de Proyecto:* ${clientType.toUpperCase()}
+📦 *Plan Base Elegido:* ${currentPlan.name}
+⚙️ *Módulos Adicionales (${selectedAddons.length}):*
+${
+  addonsSelectedNames.length > 0
+    ? addonsSelectedNames.map((name) => ` • ${name}`).join("\n")
+    : " • Ninguno (solo base)"
+}
+
+💳 *Modalidad:* ${billingCycle === "annual" ? "Plan Anual Bonificado (-20% OFF)" : "Pago Estándar"}
+💰 *Presupuesto Total Estimado:* ${formatPrice(totalARS, totalUSD)}
+💵 *Anticipo sugerido al iniciar (50%):* ${formatPrice(advanceARS, advanceUSD)}
+⏱️ *Plazo estimado de entrega:* ${currentPlan.deliveryTime}
+---------------------------------------
+_Hola Agustín! Armé esta propuesta en el cotizador de ADREV y me gustaría coordinar una llamada para evaluar los detalles técnicos._`;
+
+  const waUrl = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
+    waText
+  )}`;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-16">
+      {/* 1. ENCABEZADO */}
+      <section className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-black mb-4 shadow-sm">
+          <Calculator className="w-3.5 h-3.5" />
+          <span>CALCULADORA DE INVERSIÓN DIGITAL</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          Cotizá tu proyecto web con total transparencia
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Seleccioná la escala base de tu sitio y sumá los módulos específicos que necesita tu operación comercial. Los valores se ajustan en vivo y podés enviarnos el resumen directo a WhatsApp.
+        </p>
+
+        {/* Switch Facturación */}
+        <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-card border border-border shadow-sm">
+          <button
+            type="button"
+            onClick={() => setBillingCycle("monthly")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer ${
+              billingCycle === "monthly"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Pago Estándar (50/50)
+          </button>
+          <button
+            type="button"
+            onClick={() => setBillingCycle("annual")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              billingCycle === "annual"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span>Plan Anual con Soporte</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary font-black">
+              -20% OFF
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 2. GRILLA PRINCIPAL: CONFIGURADOR + RESUMEN FLOTANTE */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        {/* COLUMNA IZQUIERDA: SELECTORES (8 COLS) */}
+        <div className="lg:col-span-7 space-y-10">
+          
+          {/* PASO 1: Elegir Plan Base */}
+          <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <span className="text-xs font-black text-primary uppercase tracking-wider block">
+                  Paso 1
+                </span>
+                <h2 className="text-xl font-black">Elegí la Arquitectura Base</h2>
+              </div>
+              <span className="text-xs font-bold text-muted-foreground">
+                Obligatorio
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              {brandConfig.webPlans.map((plan) => {
+                const isSelected = selectedPlanId === plan.id;
+                return (
+                  <div
+                    key={plan.id}
+                    onClick={() => setSelectedPlanId(plan.id)}
+                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                      isSelected
+                        ? "border-2 border-primary bg-secondary/30 shadow-md"
+                        : "border-border hover:border-primary/40 bg-card"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className={`w-5 h-5 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${
+                          isSelected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border"
+                        }`}
+                      >
+                        {isSelected && <div className="w-2 h-2 rounded-full bg-background" />}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-black text-base leading-snug">{plan.name}</h3>
+                          {plan.popular && (
+                            <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+                              Mayoristas
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-0.5">{plan.tagline}</p>
+                      </div>
+                    </div>
+
+                    <div className="text-left sm:text-right shrink-0 pl-8 sm:pl-0">
+                      <span className="text-sm sm:text-base font-black text-primary block">
+                        {formatPrice(plan.priceARS, plan.priceUSD)}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground font-bold">
+                        ⏱️ {plan.deliveryTime}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* PASO 2: Módulos Adicionales */}
+          <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <span className="text-xs font-black text-primary uppercase tracking-wider block">
+                  Paso 2
+                </span>
+                <h2 className="text-xl font-black">Sumá Módulos Funcionales Extra</h2>
+              </div>
+              <span className="text-xs font-bold text-muted-foreground">
+                {selectedAddons.length} seleccionados
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              {brandConfig.addonModules.map((addon) => {
+                const isChecked = selectedAddons.includes(addon.id);
+                return (
+                  <div
+                    key={addon.id}
+                    onClick={() => toggleAddon(addon.id)}
+                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                      isChecked
+                        ? "border-2 border-primary bg-secondary/30 shadow-sm"
+                        : "border-border hover:border-primary/40 bg-card"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className={`w-5 h-5 rounded-md border mt-0.5 flex items-center justify-center shrink-0 ${
+                          isChecked
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border"
+                        }`}
+                      >
+                        {isChecked && <CheckCircle2 className="w-3.5 h-3.5 stroke-[3]" />}
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-sm leading-snug">{addon.name}</h3>
+                        <p className="text-xs text-muted-foreground mt-0.5">{addon.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="text-left sm:text-right shrink-0 pl-8 sm:pl-0">
+                      <span className="text-sm font-black text-primary block">
+                        +{formatPrice(addon.priceARS, addon.priceUSD)}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold">
+                        Pago único
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* PASO 3: Tipo de Operación */}
+          <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
+            <div className="border-b border-border pb-3">
+              <span className="text-xs font-black text-primary uppercase tracking-wider block">
+                Paso 3
+              </span>
+              <h2 className="text-xl font-black">Tu Tipo de Comercio</h2>
+            </div>
+            <div className="grid grid-cols-3 gap-2.5">
+              {[
+                { id: "pyme", label: "Comercio / PyME" },
+                { id: "mayorista", label: "Distribuidora B2B" },
+                { id: "corporativo", label: "Marca Líder / SaaS" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setClientType(t.id as any)}
+                  className={`p-3 rounded-2xl border text-xs font-bold transition-all cursor-pointer text-center ${
+                    clientType === t.id
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                      : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* COLUMNA DERECHA: RESUMEN FLOTANTE (4 COLS) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div className="bg-card border-2 border-primary/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-wider text-primary block">
+                  Resumen Presupuestario
+                </span>
+                <h3 className="text-xl font-black">Inversión Final</h3>
+              </div>
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-secondary text-primary">
+                ADREV EST.
+              </span>
+            </div>
+
+            {/* Desglose de ítems */}
+            <div className="space-y-3 text-xs">
+              <div className="flex items-center justify-between pb-2 border-b border-border/60">
+                <span className="font-bold">{currentPlan.name}</span>
+                <span className="font-mono font-bold text-foreground">
+                  {formatPrice(currentPlan.priceARS, currentPlan.priceUSD)}
+                </span>
+              </div>
+
+              {selectedAddons.map((id) => {
+                const mod = brandConfig.addonModules.find((m) => m.id === id);
+                if (!mod) return null;
+                return (
+                  <div key={id} className="flex items-center justify-between text-muted-foreground">
+                    <span className="truncate pr-2">• {mod.name}</span>
+                    <span className="font-mono shrink-0 font-bold">
+                      +{formatPrice(mod.priceARS, mod.priceUSD)}
+                    </span>
+                  </div>
+                );
+              })}
+
+              {billingCycle === "annual" && (
+                <div className="flex items-center justify-between text-primary font-bold pt-1">
+                  <span>Bonificación Anual (20% OFF)</span>
+                  <span className="font-mono">
+                    -{formatPrice(
+                      Math.round(subtotalARS * 0.2),
+                      Math.round(subtotalUSD * 0.2)
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Total Destacado */}
+            <div className="p-4 rounded-2xl bg-secondary/60 border border-border space-y-2">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs text-muted-foreground uppercase font-bold">
+                  Total Final Estimado:
+                </span>
+                <span className="text-2xl sm:text-3xl font-black text-primary">
+                  {formatPrice(totalARS, totalUSD)}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border">
+                <span>Anticipo al iniciar (50%):</span>
+                <span className="font-bold text-foreground">
+                  {formatPrice(advanceARS, advanceUSD)}
+                </span>
+              </div>
+            </div>
+
+            {/* Botón WhatsApp */}
+            <div className="space-y-3">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-black text-sm py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
+              >
+                <MessageCircle className="w-5 h-5 fill-slate-950" />
+                <span>Enviar Presupuesto a WhatsApp</span>
+              </a>
+              <p className="text-[11px] text-center text-muted-foreground">
+                Sin compromiso. Se abrirá tu WhatsApp con el detalle técnico precargado.
+              </p>
+            </div>
+
+            {/* Garantías técnicas */}
+            <div className="pt-4 border-t border-border space-y-2 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
+                <span>3 rondas de ajuste estético post-entrega incluidas</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-primary shrink-0" />
+                <span>Plazo comprometido: {currentPlan.deliveryTime}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-primary shrink-0" />
+                <span>Código 100% tuyo sin ataduras ni comisiones[cite: 1]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+===== src/app/desarrollo-web/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  Clock,
+  CreditCard,
+  ShieldCheck,
+  Zap,
+  FileSpreadsheet,
+  Lock,
+  Calculator,
+} from "lucide-react";
+
+export default function DesarrolloWebPage() {
+  const { formatPrice } = useApp();
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [simMode, setSimMode] = useState<"P2" | "P1">("P2");
+  const [simQty, setSimQty] = useState<number>(3);
+
+  const unitPriceARS = simMode === "P2" ? 10870 : 12400;
+  const unitPriceUSD = simMode === "P2" ? 9.5 : 11;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
+      {/* 1. ENCABEZADO */}
+      <section className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-black mb-4 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>PLANES DE DESARROLLO A MEDIDA</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          De una Landing de alta conversión a una Plataforma B2B con Logins
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Elegí la escala de tu proyecto. Diseños únicos, sin plantillas genéricas, optimizados para cargar en milisegundos y con código 100% de tu propiedad.
+        </p>
+
+        {/* SELECTOR MENSUAL / ANUAL (-20% OFF) */}
+        <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-card border border-border shadow-sm">
+          <button
+            type="button"
+            onClick={() => setBillingCycle("monthly")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer ${
+              billingCycle === "monthly"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Pago Estándar
+          </button>
+          <button
+            type="button"
+            onClick={() => setBillingCycle("annual")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              billingCycle === "annual"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span>Plan Anual con Soporte</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary font-black">
+              -20% OFF
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 2. GRILLA DE PLANES (REDONDEADAS ESTILO MODERNO) */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {brandConfig.webPlans.map((plan) => {
+          // Si elige anual, aplicamos 20% de descuento en el valor de desarrollo/mantenimiento
+          const discountMultiplier = billingCycle === "annual" ? 0.8 : 1;
+          const displayPriceARS = Math.round(plan.priceARS * discountMultiplier);
+          const displayPriceUSD = Math.round(plan.priceUSD * discountMultiplier);
+
+          const waMessage = `Hola ADREV! Me interesa el plan *${plan.name}* en modalidad ${
+            billingCycle === "annual" ? "Anual (-20% OFF)" : "Estándar"
+          } (${formatPrice(displayPriceARS, displayPriceUSD)}).`;
+          const waLink = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
+            waMessage
+          )}`;
+
+          return (
+            <div
+              key={plan.id}
+              className={`bg-card rounded-3xl p-7 sm:p-9 border flex flex-col justify-between relative shadow-sm hover:shadow-xl transition-all ${
+                plan.popular ? "border-2 border-primary" : "border-border hover:border-primary/40"
+              }`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-3.5 right-6 bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+                  Más Elegido por Mayoristas
+                </div>
+              )}
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-primary">
+                    {plan.tier}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground">
+                    <Clock className="w-3.5 h-3.5 text-primary" />
+                    {plan.deliveryTime}
+                  </span>
+                </div>
+
+                <h2 className="text-2xl font-black mt-2">{plan.name}</h2>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">{plan.tagline}</p>
+
+                {/* Caja de Precio Curvada */}
+                <div className="mt-6 p-4 rounded-2xl bg-secondary/60 border border-border flex items-baseline justify-between">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-muted-foreground block">
+                      {billingCycle === "annual" ? "Inversión Anual Bonificada" : "Inversión Llave en Mano"}
+                    </span>
+                    <div className="flex items-baseline gap-2 mt-0.5">
+                      <span className="text-2xl sm:text-3xl font-black text-primary">
+                        {formatPrice(displayPriceARS, displayPriceUSD)}
+                      </span>
+                      {billingCycle === "annual" && (
+                        <span className="text-xs line-through text-muted-foreground font-bold">
+                          {formatPrice(plan.priceARS, plan.priceUSD)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-black px-2.5 py-1 rounded-xl bg-card border border-border text-foreground">
+                    0% Comisión
+                  </span>
+                </div>
+
+                <p className="mt-4 text-xs text-muted-foreground">
+                  <strong className="text-foreground">Ideal para:</strong> {plan.idealFor}
+                </p>
+
+                {/* Features */}
+                <ul className="mt-5 space-y-2.5 text-xs sm:text-sm">
+                  {plan.features.map((feat, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                  <li className="flex items-start gap-2.5 text-primary font-bold">
+                    <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>3 rondas de revisión estética post-entrega incluidas[cite: 4]</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Botones de Acción */}
+              <div className="mt-8 pt-5 border-t border-border space-y-4">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <CreditCard className="w-4 h-4 text-primary shrink-0" />
+                  <span>
+                    <strong className="text-foreground">Plan de pago:</strong> {plan.paymentPlan}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bg-primary text-primary-foreground font-black text-xs py-3.5 px-4 rounded-xl flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity shadow-md"
+                  >
+                    <span>Contratar este Plan</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <Link
+                    href="/cotizador-web"
+                    className="bg-card hover:bg-secondary border border-border font-bold text-xs py-3.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Calculator className="w-3.5 h-3.5 text-primary" />
+                    <span>Sumar Adicionales</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* 3. CASO B2B INTERACTIVO (DISTRIBUIDORA FRATELLI) */}
+      <section className="bg-card rounded-3xl p-7 sm:p-10 border border-border shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-black uppercase tracking-widest text-primary">
+              Caso Real · Nivel 3 B2B
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black">
+              Arquitectura Mayorista: +739 artículos con Doble Lista y Excel[cite: 1, 2]
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Desarrollamos para <strong className="text-foreground">Distribuidora Fratelli</strong> una plataforma B2B con filtrado en 0 milisegundos[cite: 1], soporte para precios mayoristas (<code className="text-primary font-bold">X CANT P2</code>)[cite: 1] y unitarios (<code className="text-primary font-bold">X UNID P1</code>)[cite: 1], artículos pesables por Kg y sincronización directa con planillas de cálculo[cite: 1].
+            </p>
+
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <Zap className="w-5 h-5 text-primary mb-1" />
+                <div className="font-black text-sm">&lt; 0.2 seg</div>
+                <p className="text-[10px] text-muted-foreground">Búsqueda veloz[cite: 1]</p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <FileSpreadsheet className="w-5 h-5 text-primary mb-1" />
+                <div className="font-black text-sm">Excel Sync</div>
+                <p className="text-[10px] text-muted-foreground">Actualización masiva[cite: 1, 4]</p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-secondary/50 border border-border">
+                <Lock className="w-5 h-5 text-primary mb-1" />
+                <div className="font-black text-sm">Escalable</div>
+                <p className="text-[10px] text-muted-foreground">Login y Zonas[cite: 2, 4]</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Tarjeta Interactiva con Bordes Suaves */}
+          <div className="lg:col-span-5">
+            <div className="bg-secondary/40 border border-border rounded-2xl p-5 space-y-4 shadow-md">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                  Tarjeta B2B Interactiva
+                </span>
+                <span className="text-[11px] font-bold text-amber-500">⚖️ Pesable x Kg[cite: 1]</span>
+              </div>
+
+              <div>
+                <span className="text-[10px] font-bold text-muted-foreground uppercase">
+                  QUESOS BLANDOS · BARRAZA[cite: 1]
+                </span>
+                <h4 className="font-black text-base mt-0.5">
+                  MUZZARELLA CILINDRO BARRAZA HORMAS[cite: 1]
+                </h4>
+              </div>
+
+              {/* Precios apilados */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSimMode("P2")}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    simMode === "P2"
+                      ? "border-primary bg-card shadow-sm"
+                      : "border-border opacity-70"
+                  }`}
+                >
+                  <span className="text-[10px] font-black uppercase text-primary block">
+                    X CANT (P2 Mayorista)[cite: 1]
+                  </span>
+                  <span className="text-base font-black">
+                    {formatPrice(10870, 9.5)}/kg[cite: 1]
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSimMode("P1")}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    simMode === "P1"
+                      ? "border-primary bg-card shadow-sm"
+                      : "border-border opacity-70"
+                  }`}
+                >
+                  <span className="text-[10px] font-black uppercase text-muted-foreground block">
+                    X UNID (P1 Minorista)[cite: 1]
+                  </span>
+                  <span className="text-base font-black">
+                    {formatPrice(12400, 11)}/kg[cite: 1]
+                  </span>
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-border">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSimQty(Math.max(1, simQty - 1))}
+                    className="w-8 h-8 rounded-lg bg-card border border-border font-black cursor-pointer hover:bg-secondary"
+                  >
+                    -
+                  </button>
+                  <span className="font-black text-sm w-7 text-center">{simQty}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSimQty(simQty + 1)}
+                    className="w-8 h-8 rounded-lg bg-card border border-border font-black cursor-pointer hover:bg-secondary"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div className="text-right">
+                  <span className="text-[10px] text-muted-foreground block">Subtotal estimado:</span>
+                  <span className="font-black text-base text-primary">
+                    {formatPrice(unitPriceARS * simQty, unitPriceUSD * simQty)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: DESARROLLO WEB */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Casos Reales y Resultados
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Negocios que ya venden con nuestros catálogos web
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            Mirá cómo distribuidoras y comercios reemplazaron los PDFs pesados por catálogos interactivos con pedido por WhatsApp.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Distribuidora Fratelli */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Distribuidora Fratelli</h4>
+                <span className="text-xs text-muted-foreground">Distribuidora gastronómica (+739 artículos)</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                En Producción
+              </span>
+            </div>
+            
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Teníamos una lista en PDF de 30 hojas que nadie quería leer en el celular. Los clientes nos llamaban todo el día para pedir precios. Con el catálogo web, los clientes eligen lo que quieren y nos mandan el pedido cerrado al WhatsApp. Nos ahorró más de 3 horas de atención por día."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Resultado medible:</span>
+              <strong className="text-primary">+45% de pedidos recibidos por WhatsApp</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                M
+              </div>
+              <div>
+                <strong className="text-foreground block">Martín F.</strong>
+                <span>Responsable de Ventas · Buenos Aires</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Almacén y Distribución Mayorista */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Distribuidora San Cayetano</h4>
+                <span className="text-xs text-muted-foreground">Artículos de limpieza y comestibles</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Catálogo Activo
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Lo que más me sirvió es que actualizo los precios desde mi planilla de Excel y en 10 segundos la web ya tiene los precios nuevos. El sistema de precios por cantidad hace que los clientes compren más para llegar al descuento."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Resultado medible:</span>
+              <strong className="text-primary">Actualización de 400 precios en 1 clic</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                C
+              </div>
+              <div>
+                <strong className="text-foreground block">Carlos D.</strong>
+                <span>Dueño · Zona Oeste</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+===== src/app/globals.css =====
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* MODO CLARO - Bordó profundo sobrio sobre gris perla neutro */
+  --background: #f8f8fa;
+  --foreground: #121215;
+  --card: #ffffff;
+  --card-border: rgba(18, 18, 21, 0.08);
+  --primary: #881337; /* Bordó profundo */
+  --primary-glow: rgba(136, 19, 55, 0.12);
+  --muted: #52525b;
+  --secondary: #ececf0;
+  --border: rgba(18, 18, 21, 0.1);
+  --font-sans: var(--font-poppins), sans-serif;
+}
+
+.dark {
+  /* MODO OSCURO - Negro carbón neutro profundo con acento Bordó / Vino Oscuro */
+  --background: #08080a; /* Carbón profundo neutro (cero marrón) */
+  --foreground: #f4f4f6;
+  --card: rgba(18, 18, 22, 0.85); /* Superficie oscura neutra */
+  --card-border: rgba(255, 255, 255, 0.07);
+  --primary: #be123c; /* Bordó / Carmesí técnico de alto contraste */
+  --primary-glow: rgba(190, 18, 60, 0.22);
+  --muted: #a1a1aa;
+  --secondary: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.09);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Cuadrícula técnica sutil estilo tweakcn */
+.bg-tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+:root:not(.dark) .bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.mask-radial-hero {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black 30%, transparent 85%);
+}
+
+/* Efectos de profundidad con bordó difuso */
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-glow {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 50px -15px var(--primary-glow);
+}
+
+/* Animación Marquee continua */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+===== src/app/layout.tsx =====
+import type { Metadata } from "next";
+import { Poppins, Libre_Baskerville } from "next/font/google";
+import "./globals.css";
+import { AppProvider } from "@/context/AppContext";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { brandConfig } from "@/config/brandConfig";
+
+const poppins = Poppins({
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const libreBaskerville = Libre_Baskerville({
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: `${brandConfig.brand.name} | Soluciones de Software & Plataformas B2B`,
+  description: brandConfig.brand.slogan,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="es"
+      className={`${poppins.variable} ${libreBaskerville.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased min-h-screen flex flex-col font-sans transition-colors duration-150">
+        <AppProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
+===== src/app/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  Globe,
+  Monitor,
+  Cloud,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Calculator,
+  Search,
+  ShoppingCart,
+  Receipt,
+  Scale,
+  Sparkles,
+} from "lucide-react";
+
+export default function HomePage() {
+  const { formatPrice } = useApp();
+  const [activeTab, setActiveTab] = useState<"catalogo" | "pos">("catalogo");
+  const [demoCartQty, setDemoCartQty] = useState(3);
+
+  return (
+    <div className="relative min-h-screen">
+      {/* Resplandor ambiental bordó oscuro de fondo */}
+      <div className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-rose-950/20 blur-[150px] rounded-full" />
+      <div className="pointer-events-none absolute top-[750px] -right-40 w-[450px] h-[450px] bg-rose-950/20 blur-[160px] rounded-full" />
+
+      {/* 1. HERO CON CUADRÍCULA ESTILO TWEAKCN */}
+      <section className="relative pt-16 pb-16 lg:pt-24 lg:pb-24 border-b border-border overflow-hidden">
+        <div className="absolute inset-0 bg-tech-grid mask-radial-hero pointer-events-none" />
+
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+          {/* Badge con pulso bordó */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-rose-500/20 bg-rose-950/30 text-rose-300 text-xs font-semibold backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+            <span>SOFTWARE FACTORY · PLATAFORMAS COMERCIALES</span>
+          </div>
+
+          {/* TÍTULO PRINCIPAL (Sin subrayado, con tipografía técnica y serif cursiva) */}
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-foreground">
+            Desarrollá Tu{" "}
+            <span className="font-serif italic font-normal text-rose-200/90">
+              Próximo
+            </span>
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-500 to-rose-700 font-black">
+              Sistema & Web
+            </span>{" "}
+            Comercial
+          </h1>
+
+          <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed font-normal">
+            En <strong className="text-foreground">{brandConfig.brand.name}</strong> desarrollamos páginas web que venden por internet y sistemas de cobro para mostrador que nunca se traban.
+          </p>
+
+          {/* Botones de acción principales */}
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href="/desarrollo-web"
+              className="bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-[0_0_25px_rgba(190,18,60,0.3)] flex items-center gap-2 transition-all hover:scale-105"
+            >
+              <span>Ver Páginas y Catálogos</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              href="/pos-escritorio"
+              className="glass-panel hover:bg-white/[0.04] text-foreground font-semibold text-sm px-7 py-3.5 rounded-full transition-all"
+            >
+              Ver Sistema para Local
+            </Link>
+          </div>
+
+          {/* Píldoras inferiores de verificación */}
+          <div className="pt-8 flex flex-wrap items-center justify-center gap-y-2 gap-x-8 text-xs font-medium text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-rose-500 stroke-[3]" />
+              <span>Simuladores Interactivos en Vivo</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-rose-500 stroke-[3]" />
+              <span>Sistemas con y sin internet</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-rose-500 stroke-[3]" />
+              <span>Código propio sin comisiones por venta</span>
+            </div>
+          </div>
+
+          {/* 2. VENTANA DE SOFTWARE INTERACTIVA EN EL HERO (PROFUNDIDAD VISUAL) */}
+          <div className="pt-8 max-w-4xl mx-auto">
+            <div className="glass-panel-glow rounded-2xl overflow-hidden border border-border shadow-2xl text-left">
+              {/* Barra superior de la consola */}
+              <div className="px-4 py-3 bg-black/40 border-b border-border flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-rose-500/80" />
+                  <span className="w-3 h-3 rounded-full bg-zinc-600/60" />
+                  <span className="w-3 h-3 rounded-full bg-zinc-600/60" />
+                  <span className="text-[11px] font-mono text-zinc-400 ml-2">adrev-terminal v2.5</span>
+                </div>
+
+                {/* Alternador de demostración en vivo */}
+                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-border text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("catalogo")}
+                    className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
+                      activeTab === "catalogo"
+                        ? "bg-rose-700 text-white shadow-sm"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    Catálogo Mayorista
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("pos")}
+                    className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
+                      activeTab === "pos"
+                        ? "bg-rose-700 text-white shadow-sm"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    Terminal de Mostrador
+                  </button>
+                </div>
+              </div>
+
+              {/* Contenido dinámico */}
+              <div className="p-6 bg-gradient-to-b from-transparent to-black/30 space-y-4">
+                {activeTab === "catalogo" ? (
+                  <div className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-xl border border-border text-xs">
+                      <div className="flex items-center gap-2 text-zinc-300">
+                        <Search className="w-4 h-4 text-rose-500" />
+                        <span>Búsqueda instantánea en más de 700 artículos</span>
+                      </div>
+                      <span className="text-[11px] font-mono text-rose-300 bg-rose-950/40 border border-rose-500/20 px-2.5 py-0.5 rounded-full">
+                        Actualización por Excel: Activa
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl bg-white/[0.02] border border-border flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start text-xs">
+                            <span className="text-zinc-400 font-mono text-[10px]">CÓD: BAR-041</span>
+                            <span className="text-rose-400 font-semibold text-[11px]">⚖️ Pesable x Kg</span>
+                          </div>
+                          <h4 className="font-bold text-sm text-foreground mt-1">Muzzarella Cilindro Barraza</h4>
+                        </div>
+                        <div className="mt-4 flex items-center justify-between pt-2 border-t border-border">
+                          <div>
+                            <span className="text-[10px] text-zinc-400 block">X CANTIDAD (P2)</span>
+                            <span className="font-black text-rose-400 text-sm">$10.870/kg</span>
+                          </div>
+                          <div className="flex items-center gap-2 bg-black/40 rounded-lg p-1 border border-border">
+                            <button
+                              type="button"
+                              onClick={() => setDemoCartQty(Math.max(1, demoCartQty - 1))}
+                              className="w-6 h-6 rounded flex items-center justify-center hover:bg-white/10 text-xs"
+                            >
+                              -
+                            </button>
+                            <span className="text-xs font-mono font-bold w-4 text-center">{demoCartQty}</span>
+                            <button
+                              type="button"
+                              onClick={() => setDemoCartQty(demoCartQty + 1)}
+                              className="w-6 h-6 rounded flex items-center justify-center hover:bg-white/10 text-xs"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-rose-950/20 border border-rose-500/20 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center gap-1.5 text-rose-400 text-xs font-bold">
+                            <ShoppingCart className="w-4 h-4" />
+                            <span>Pedido armado para WhatsApp</span>
+                          </div>
+                          <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                            Al sumar bultos, el sistema aplica automáticamente el precio mayorista con descuento.
+                          </p>
+                        </div>
+                        <div className="mt-4 flex justify-between items-center text-xs pt-2 border-t border-rose-500/20">
+                          <span className="text-zinc-400">Total calculado:</span>
+                          <span className="font-mono font-black text-base text-rose-300">
+                            ${(10870 * demoCartQty).toLocaleString("es-AR")}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-border space-y-2">
+                      <span className="text-[10px] font-mono text-zinc-400 block">CONECTIVIDAD</span>
+                      <div className="flex items-center gap-2 text-sm font-bold text-rose-400">
+                        <span className="w-2 h-2 rounded-full bg-rose-500" />
+                        <span>100% Sin Internet</span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400">Base local en el disco de tu PC. Nunca se cuelga.</p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-border space-y-2">
+                      <span className="text-[10px] font-mono text-zinc-400 block">ALERTAS DE STOCK</span>
+                      <div className="flex items-center gap-2 text-sm font-bold text-rose-400">
+                        <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                        <span>Semáforo de Reposición</span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400">Avisa en rojo cuando restan 4 o menos unidades.</p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-border space-y-2">
+                      <span className="text-[10px] font-mono text-zinc-400 block">COMPROBANTES</span>
+                      <div className="flex items-center gap-2 text-sm font-bold text-zinc-200">
+                        <Receipt className="w-4 h-4 text-rose-500" />
+                        <span>Tickets PDF con Logo</span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400">Emisión instantánea para impresoras térmicas de 58 y 80mm.</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CINTA CONTINUA */}
+      <div className="border-b border-border bg-black/40 py-3.5 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-12">
+          {[
+            "Páginas Web Rápidas",
+            "Catálogos con Pedido a WhatsApp",
+            "Sistemas POS para Mostrador",
+            "Cobro por Kilo y Unidad",
+            "Control de Caja y Stock",
+            "Sin Cuotas Obligatorias ni Comisiones",
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className="flex items-center gap-2.5 text-xs font-semibold tracking-wider text-zinc-400 uppercase whitespace-nowrap"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. LAS 3 TARJETAS CON LENGUAJE CLARO Y DIRECTO */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-12">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-rose-500">
+            Nuestras Soluciones
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground">
+            Elegí lo que necesitás para tu negocio
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Hacé clic en cualquiera de las opciones para ver precios, probar cómo funciona y ver negocios reales que ya lo usan.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* TARJETA 1 */}
+          <div className="glass-panel-glow rounded-3xl p-8 flex flex-col justify-between hover:border-rose-500/40 transition-colors">
+            <div className="space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-400 flex items-center justify-center">
+                <Globe className="w-6 h-6" />
+              </div>
+              <span className="text-[11px] font-mono uppercase px-3 py-1 rounded-full bg-rose-950/50 text-rose-300 border border-rose-500/20">
+                Páginas Web y Catálogos
+              </span>
+              <h3 className="text-2xl font-black text-foreground">
+                Desarrollo Web y catálogos
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Mostrá tus productos en internet con fotos y precios actualizados. Tus clientes arman el carrito y te mandan el pedido listo a tu WhatsApp.
+              </p>
+
+              <ul className="space-y-2.5 text-xs text-zinc-300 pt-2">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Catálogos para mayoristas (precio x bulto y x unidad)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Pedido organizado directo al WhatsApp de tu negocio</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Cambiás precios subiendo tu Excel en 10 segundos</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-border flex items-baseline justify-between">
+              <div>
+                <span className="text-xs text-muted-foreground block font-mono">Inversión desde</span>
+                <span className="text-xl font-black text-rose-400">{formatPrice(180000, 160)}</span>
+              </div>
+              <Link
+                href="/desarrollo-web"
+                className="bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs py-3 px-5 rounded-full shadow-md flex items-center gap-1.5 transition-all"
+              >
+                <span>Ver Planes</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* TARJETA 2 */}
+          <div className="glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-rose-500/40 transition-colors">
+            <div className="space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-400 flex items-center justify-center">
+                <Monitor className="w-6 h-6" />
+              </div>
+              <span className="text-[11px] font-mono uppercase px-3 py-1 rounded-full bg-rose-950/50 text-rose-300 border border-rose-500/20">
+                Para tu computadora · Sin Internet
+              </span>
+              <h3 className="text-2xl font-black text-foreground">
+                sistema de gestion de ventas POS Escritorio
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                El programa para cobrar en el mostrador de tu local. Funciona siempre, incluso si se corta internet o la conexión de tu negocio.
+              </p>
+
+              <ul className="space-y-2.5 text-xs text-zinc-300 pt-2">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>100% independiente de internet (nunca se tilda)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Ideal para fiambrerías, almacenes y químicas (pesa x kilo)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Te avisa cuándo reponer stock y emite tickets con tu logo</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-border flex items-baseline justify-between">
+              <div>
+                <span className="text-xs text-muted-foreground block font-mono">Licencia desde</span>
+                <span className="text-xl font-black text-rose-400">{formatPrice(30000, 28)}/mes</span>
+              </div>
+              <Link
+                href="/pos-escritorio"
+                className="bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs py-3 px-5 rounded-full shadow-md flex items-center gap-1.5 transition-all"
+              >
+                <span>Probar Demo</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* TARJETA 3 */}
+          <div className="glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-rose-500/40 transition-colors">
+            <div className="space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-400 flex items-center justify-center">
+                <Cloud className="w-6 h-6" />
+              </div>
+              <span className="text-[11px] font-mono uppercase px-3 py-1 rounded-full bg-rose-950/50 text-rose-300 border border-rose-500/20">
+                100% Online · En Celular o PC
+              </span>
+              <h3 className="text-2xl font-black text-foreground">
+                sistema de gestion de ventas POS Web
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Controlá tus ventas y tu caja desde tu casa o celular en tiempo real, sin instalar programas pesados en la computadora.
+              </p>
+
+              <ul className="space-y-2.5 text-xs text-zinc-300 pt-2">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Entrás directo desde Chrome en el celular o tablet</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Anotador de clientes que te deben (Libreta de fiados)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>Aumentás precios de un rubro entero con un solo clic</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-border flex items-baseline justify-between">
+              <div>
+                <span className="text-xs text-muted-foreground block font-mono">Suscripción desde</span>
+                <span className="text-xl font-black text-rose-400">{formatPrice(18000, 16)}/mes</span>
+              </div>
+              <Link
+                href="/pos-online"
+                className="glass-panel hover:bg-white/[0.04] text-foreground font-semibold text-xs py-3 px-5 rounded-full transition-colors flex items-center gap-1.5"
+              >
+                <span>Conocer Plan</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+===== src/app/pos-escritorio/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  Monitor,
+  WifiOff,
+  Database,
+  ShieldCheck,
+  Scale,
+  Receipt,
+  FileSpreadsheet,
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  Calculator,
+  Download,
+  AlertTriangle,
+  Play,
+  RotateCcw,
+  Plus,
+  Trash2,
+} from "lucide-react";
+
+interface SimProduct {
+  id: string;
+  name: string;
+  price: number;
+  stock: number;
+  isWeighable: boolean;
+  category: string;
+}
+
+interface CartItem {
+  product: SimProduct;
+  qty: number;
+}
+
+export default function PosEscritorioPage() {
+  const { formatPrice } = useApp();
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+
+  // Estado del Simulador Interactivo POS
+  const initialProducts: SimProduct[] = [
+    { id: "1", name: "Aceite Cocinero 1.5L", price: 5350, stock: 12, isWeighable: false, category: "Almacén" },
+    { id: "2", name: "Yerba Playadito 500g", price: 2260, stock: 3, isWeighable: false, category: "Comestibles" },
+    { id: "3", name: "Queso Muzzarella Barraza (Kg)", price: 10870, stock: 8.5, isWeighable: true, category: "Lácteos" },
+    { id: "4", name: "Jamón Cocido Paladini (Kg)", price: 11390, stock: 2.1, isWeighable: true, category: "Fiambrería" },
+  ];
+
+  const [simCart, setSimCart] = useState<CartItem[]>([]);
+  const [weighWeight, setWeighWeight] = useState<number>(0.65); // 650 gramos de muestra
+  const [simRole, setSimRole] = useState<"cajero" | "admin">("cajero");
+  const [ticketPrinted, setTicketPrinted] = useState(false);
+
+  // Agregar al simulador
+  const addToSimCart = (prod: SimProduct) => {
+    setTicketPrinted(false);
+    const qtyToAdd = prod.isWeighable ? weighWeight : 1;
+    setSimCart((prev) => {
+      const exists = prev.find((item) => item.product.id === prod.id);
+      if (exists) {
+        return prev.map((item) =>
+          item.product.id === prod.id
+            ? { ...item, qty: prod.isWeighable ? item.qty + qtyToAdd : item.qty + 1 }
+            : item
+        );
+      }
+      return [...prev, { product: prod, qty: qtyToAdd }];
+    });
+  };
+
+  const removeFromSimCart = (id: string) => {
+    setSimCart((prev) => prev.filter((item) => item.product.id !== id));
+  };
+
+  const totalSim = simCart.reduce(
+    (acc, item) => acc + item.product.price * item.qty,
+    0
+  );
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-20">
+      
+      {/* 1. ENCABEZADO DE ALTO IMPACTO */}
+      <section className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-black mb-4 shadow-sm">
+          <Monitor className="w-3.5 h-3.5" />
+          <span>SOFTWARE DE ESCRITORIO · NATIVO WINDOWS</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          ADREV POS: Velocidad extrema en mostrador y cobro sin internet
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Diseñado con arquitectura de alto rendimiento (Tauri + SQLite). Olvidate de las páginas web lentas que se caen cuando falla el Wi-Fi de tu local.
+        </p>
+
+        {/* SELECTOR MENSUAL / PAGO DEFINITIVO */}
+        <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-card border border-border shadow-sm">
+          <button
+            type="button"
+            onClick={() => setBillingCycle("monthly")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer ${
+              billingCycle === "monthly"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Licencia Mensual
+          </button>
+          <button
+            type="button"
+            onClick={() => setBillingCycle("annual")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              billingCycle === "annual"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span>Licencia Definitiva (Pago Único)</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary font-black">
+              SIN ALQUILER
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 2. LOS 4 PILARES TÉCNICOS DEL SISTEMA */}
+      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <WifiOff className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">100% Offline (Cero Wi-Fi)</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Base de datos SQLite local en el disco de tu PC. Si se corta la luz o internet, seguís cobrando en mostrador sin demoras.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <Scale className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Productos Pesables x Kg</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Soporte nativo para fracciones decimales (gramos y kilos). Ideal para fiambrerías, queserías, dietéticas y carnicerías.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <ShieldCheck className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Caja Negra de Auditoría</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Registro inalterable de cada anulación, modificación de stock o venta con usuario, hora y fecha exacta para el dueño.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <Receipt className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Tickets PDF & Excel</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Emisión de comprobantes membretados con tu logo y exportación de reportes de ventas filtrados por día, mes o año.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. SIMULADOR INTERACTIVO DEL PUNTO DE VENTA EN VIVO */}
+      <section className="bg-card border-2 border-primary/30 rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary">
+              <Play className="w-3.5 h-3.5 fill-primary" />
+              <span>Simulador Interactivo en Vivo</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black mt-1">
+              Probá cómo funciona ADREV POS en mostrador
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              Hacé clic en los artículos, pesá por kilo y emití el ticket de muestra.
+            </p>
+          </div>
+
+          {/* Selector de Rol en el simulador */}
+          <div className="flex items-center gap-2 bg-secondary/50 p-1.5 rounded-2xl border border-border text-xs">
+            <span className="text-[11px] font-bold text-muted-foreground pl-2">Rol activo:</span>
+            <button
+              type="button"
+              onClick={() => setSimRole("cajero")}
+              className={`px-3 py-1.5 rounded-xl font-black transition-all cursor-pointer ${
+                simRole === "cajero"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Cajero / Empleado
+            </button>
+            <button
+              type="button"
+              onClick={() => setSimRole("admin")}
+              className={`px-3 py-1.5 rounded-xl font-black transition-all cursor-pointer ${
+                simRole === "admin"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Dueño / Admin
+            </button>
+          </div>
+        </div>
+
+        {/* Grilla del simulador: Izquierda (Catálogo) + Derecha (Ticket de cobro) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* LADO IZQUIERDO: Artículos disponibles */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-muted-foreground uppercase">
+                Artículos del Mostrador (Tocar para agregar)
+              </span>
+              <span className="text-xs text-primary font-bold">
+                Semáforo de stock activo
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {initialProducts.map((prod) => {
+                // Semáforo de stock crítico
+                const isCritical = prod.stock <= 4;
+                return (
+                  <div
+                    key={prod.id}
+                    onClick={() => addToSimCart(prod)}
+                    className="p-4 rounded-2xl bg-secondary/30 border border-border hover:border-primary/50 cursor-pointer transition-all flex flex-col justify-between group shadow-2xs"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="text-muted-foreground font-medium">{prod.category}</span>
+                        <span
+                          className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full ${
+                            isCritical
+                              ? "bg-red-500/15 text-red-500 border border-red-500/30"
+                              : "bg-emerald-500/15 text-emerald-500"
+                          }`}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isCritical ? "bg-red-500 animate-ping" : "bg-emerald-500"
+                            }`}
+                          />
+                          <span>Stock: {prod.stock} {prod.isWeighable ? "kg" : "un."}</span>
+                        </span>
+                      </div>
+                      <h4 className="font-bold text-sm mt-1.5 group-hover:text-primary transition-colors">
+                        {prod.name}
+                      </h4>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between pt-3 border-t border-border/60">
+                      <span className="font-black text-sm text-foreground">
+                        {formatPrice(prod.price, Math.round(prod.price / 1100))}
+                        {prod.isWeighable && <span className="text-[10px] text-muted-foreground"> /kg</span>}
+                      </span>
+                      <span className="text-xs font-bold text-primary group-hover:underline flex items-center gap-1">
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Cobrar</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Balanza para pesables */}
+            <div className="p-4 rounded-2xl bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <Scale className="w-5 h-5 text-primary shrink-0" />
+                <div>
+                  <span className="font-bold block">Balanza de Mostrador (Simulador)</span>
+                  <span className="text-muted-foreground text-[11px]">
+                    Peso actual para fiambres y quesos:
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {[0.25, 0.5, 0.65, 1.2].map((w) => (
+                  <button
+                    key={w}
+                    type="button"
+                    onClick={() => setWeighWeight(w)}
+                    className={`px-2.5 py-1 rounded-lg font-bold border transition-all cursor-pointer ${
+                      weighWeight === w
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border text-muted-foreground"
+                    }`}
+                  >
+                    {w} kg
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* LADO DERECHO: El Ticket / Mostrador */}
+          <div className="lg:col-span-5 bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <span className="text-xs font-black uppercase text-foreground">
+                Ticket de Venta en Curso
+              </span>
+              <button
+                type="button"
+                onClick={() => setSimCart([])}
+                className="text-[11px] font-bold text-muted-foreground hover:text-red-500 transition-colors flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Limpiar</span>
+              </button>
+            </div>
+
+            {/* Listado de ítems cobrados */}
+            <div className="min-h-[160px] max-h-[220px] overflow-y-auto space-y-2 text-xs">
+              {simCart.length === 0 ? (
+                <div className="h-40 flex flex-col items-center justify-center text-muted-foreground text-center">
+                  <Receipt className="w-8 h-8 opacity-40 mb-2" />
+                  <span>El ticket está vacío.</span>
+                  <span className="text-[11px]">Toca los productos de la izquierda para cobrar.</span>
+                </div>
+              ) : (
+                simCart.map((item) => (
+                  <div
+                    key={item.product.id}
+                    className="flex items-center justify-between p-2 rounded-xl bg-secondary/40 border border-border/60"
+                  >
+                    <div className="truncate pr-2">
+                      <span className="font-bold block truncate">{item.product.name}</span>
+                      <span className="text-[10px] text-muted-foreground">
+                        {item.qty} {item.product.isWeighable ? "kg" : "un."} x{" "}
+                        {formatPrice(item.product.price, Math.round(item.product.price / 1100))}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold">
+                        {formatPrice(
+                          Math.round(item.product.price * item.qty),
+                          Math.round((item.product.price * item.qty) / 1100)
+                        )}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeFromSimCart(item.product.id)}
+                        className="text-muted-foreground hover:text-red-500 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Subtotal y Total */}
+            <div className="p-4 rounded-xl bg-secondary/50 border border-border space-y-1">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs text-muted-foreground font-bold uppercase">Total Mostrador:</span>
+                <span className="text-2xl font-black text-primary">
+                  {formatPrice(totalSim, Math.round(totalSim / 1100))}
+                </span>
+              </div>
+            </div>
+
+            {/* Botón de Emitir Ticket / Confirmar */}
+            <div className="space-y-2">
+              <button
+                type="button"
+                disabled={simCart.length === 0}
+                onClick={() => setTicketPrinted(true)}
+                className={`w-full py-3.5 px-4 rounded-xl font-black text-xs flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  simCart.length === 0
+                    ? "opacity-50 bg-secondary text-muted-foreground cursor-not-allowed"
+                    : "bg-primary text-primary-foreground hover:opacity-90 shadow-md"
+                }`}
+              >
+                <Receipt className="w-4 h-4" />
+                <span>Confirmar Venta & Emitir Ticket</span>
+              </button>
+
+              {ticketPrinted && (
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs text-center font-bold animate-fadeIn">
+                  ✓ Ticket #0042 generado con éxito (Auditado por: {simRole.toUpperCase()})
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PLANES Y PRECIOS DE LICENCIA POS */}
+      <section className="space-y-8">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-black uppercase tracking-widest text-primary">
+            Precios Claros
+          </span>
+          <h2 className="text-3xl font-black mt-2">
+            Elegí la modalidad de licencia para tu local
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            Sin costos ocultos. Podés empezar con un abono mensual o adquirir la licencia definitiva de por vida.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {brandConfig.posPlans.map((plan) => {
+            const isHighlighted = plan.highlighted;
+            const waMsg = `Hola ADREV! Quiero consultar para adquirir *${plan.name}* (${formatPrice(
+              plan.priceARS,
+              plan.priceUSD
+            )}). ¿Cómo es el proceso de instalación?`;
+            const waUrl = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
+              waMsg
+            )}`;
+
+            return (
+              <div
+                key={plan.id}
+                className={`bg-card rounded-3xl p-8 border flex flex-col justify-between shadow-sm hover:shadow-xl transition-all ${
+                  isHighlighted ? "border-2 border-primary" : "border-border hover:border-primary/40"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                      {plan.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl font-black mt-4">{plan.name}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">{plan.description}</p>
+
+                  <div className="mt-6 p-4 rounded-2xl bg-secondary/60 border border-border flex items-baseline justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-muted-foreground block">
+                        Valor de la Licencia
+                      </span>
+                      <span className="text-2xl sm:text-3xl font-black text-primary">
+                        {formatPrice(plan.priceARS, plan.priceUSD)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold text-muted-foreground">
+                      /{plan.billingType}
+                    </span>
+                  </div>
+
+                  <ul className="mt-6 space-y-2.5 text-xs sm:text-sm">
+                    {plan.features.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-border">
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full bg-primary text-primary-foreground font-black text-xs py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-md"
+                  >
+                    <span>Solicitar Demostración en Mi Local</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: POS ESCRITORIO */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Experiencias de Mostrador
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Comercios que cobran todos los días con ADREV POS
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            Negocios que necesitaban velocidad extrema y no depender del Wi-Fi para seguir atendiendo.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Fiambrería y Quesería */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Fiambrería & Lácteos Don Bosco</h4>
+                <span className="text-xs text-muted-foreground">Comercio de mostrador con productos pesables</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                PC Mostrador
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "En la fiambrería no podés esperar 5 segundos a que cargue una página web mientras tenés 4 personas esperando. El programa abre en el acto, pongo los gramos de queso o jamón, calcula el total y saca el ticket al instante."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Punto más valorado:</span>
+              <strong className="text-primary">Cobro rápido por gramo/kilo sin demoras</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                G
+              </div>
+              <div>
+                <strong className="text-foreground block">Gustavo R.</strong>
+                <span>Encargado de Local · Morón</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Minimercado y Almacén */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Minimercado La Esquina</h4>
+                <span className="text-xs text-muted-foreground">Venta minorista y artículos de almacén</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Licencia Definitiva
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "Se nos cortó internet dos días seguidos por un problema en la zona y nosotros seguimos cobrando como si nada. La función del semáforo de stock nos avisa en rojo cuando quedan menos de 4 artículos y no nos quedamos sin mercadería."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Punto más valorado:</span>
+              <strong className="text-primary">Cero dependencia de internet</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                E
+              </div>
+              <div>
+                <strong className="text-foreground block">Elena S.</strong>
+                <span>Propietaria · San Justo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+===== src/app/pos-online/page.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import {
+  Cloud,
+  Smartphone,
+  Laptop,
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  TrendingUp,
+  Percent,
+  BookOpen,
+  Users2,
+  ShieldCheck,
+  Zap,
+  Clock,
+  MessageCircle,
+  Play,
+  RotateCcw,
+  Plus,
+} from "lucide-react";
+
+export default function PosOnlinePage() {
+  const { formatPrice } = useApp();
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+
+  // Estado del mini-simulador de aumentos masivos (Escudo Anti-inflación)
+  const [simPercent, setSimPercent] = useState<number>(15);
+  const [samplePrice, setSamplePrice] = useState<number>(4500);
+  const [applied, setApplied] = useState(false);
+
+  // Formulario de lista de espera
+  const [shopName, setShopName] = useState("");
+  const [shopCategory, setShopCategory] = useState("almacen");
+
+  const newPrice = Math.round(samplePrice * (1 + simPercent / 100));
+
+  const handleWaitlistSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const msg = `👋 *SOLICITUD DE ACCESO ANTICIPADO - ADREV POS CLOUD*
+---------------------------------------
+🏪 *Comercio:* ${shopName || "Sin especificar"}
+📦 *Rubro:* ${shopCategory.toUpperCase()}
+🚀 *Interés:* Quiero acceder a la Beta Cerrada de ADREV POS Cloud con el beneficio de lanzamiento.
+---------------------------------------
+_Hola Agustín! Vi la plataforma web de ADREV y quiero anotarme en la lista de espera del sistema de ventas online._`;
+
+    const url = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-20">
+      
+      {/* 1. HERO PRINCIPAL DE ALTO IMPACTO */}
+      <section className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-black mb-4 shadow-sm animate-float">
+          <Cloud className="w-3.5 h-3.5" />
+          <span>SISTEMA SAAS CLOUD · EN EL NAVEGADOR</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          ADREV POS Cloud: Tus ventas, cajas y stock en tiempo real desde tu celular
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Inspirado en la simplicidad de cobrando.app. Sin descargas pesadas ni instalaciones: entrás desde Chrome, Safari o la tablet de tu mostrador y controlás tu negocio estés donde estés.
+        </p>
+
+        {/* SELECTOR MENSUAL / ANUAL (-20% OFF) */}
+        <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-card border border-border shadow-sm">
+          <button
+            type="button"
+            onClick={() => setBillingCycle("monthly")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer ${
+              billingCycle === "monthly"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Suscripción Mensual
+          </button>
+          <button
+            type="button"
+            onClick={() => setBillingCycle("annual")}
+            className={`px-5 py-2 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              billingCycle === "annual"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span>Plan Anual Bonificado</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary font-black">
+              -20% OFF
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 2. PILARES CLOUD: MULTI-DISPOSITIVO Y SIN DEPENDENCIAS */}
+      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <Smartphone className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Acceso Móvil Real</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Mirá la facturación de tu local en vivo desde la playa o tu casa. Compatible con cualquier smartphone o tablet.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <Users2 className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Multi-Caja Sincronizado</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Tené 2 o más cajeros cobrando en paralelo. El stock se descuenta en la nube en tiempo real sin desfases.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <Percent className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Aumentos Masivos %</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Escudo anti-inflación: aumentá un 10% o 15% todo un rubro de tu negocio con un solo botón en 5 segundos.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <BookOpen className="w-6 h-6" />
+          </div>
+          <h2 className="text-lg font-black">Libreta de Fiado Digital</h2>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Cuentas corrientes para clientes del barrio: registrá saldos deudores, entregas a cuenta y recordatorios por WhatsApp.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. SIMULADOR CLOUD: ESCUDO ANTI-INFLACIÓN EN VIVO */}
+      <section className="bg-card border-2 border-primary/30 rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Función Exclusiva Cloud</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black mt-1">
+              Probá el Modificador Masivo de Precios
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              Mirá cómo una distribuidora o almacén actualiza cientos de precios en segundos sin tipear uno por uno.
+            </p>
+          </div>
+
+          <div className="p-2 rounded-xl bg-secondary text-primary font-bold text-xs flex items-center gap-1.5">
+            <Clock className="w-4 h-4" />
+            <span>Actualización en &lt; 1 segundo</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <div>
+              <label className="text-xs font-bold text-muted-foreground uppercase block mb-2">
+                Seleccioná el porcentaje de ajuste para el rubro "Lácteos / Bebidas":
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {[5, 10, 15, 20, 25].map((pct) => (
+                  <button
+                    key={pct}
+                    type="button"
+                    onClick={() => {
+                      setSimPercent(pct);
+                      setApplied(false);
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                      simPercent === pct
+                        ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    +{pct}%
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-secondary/40 border border-border space-y-2 text-xs">
+              <span className="font-bold block text-foreground">Regla de Negocio Automatizada:</span>
+              <p className="text-muted-foreground">
+                El sistema recalcula los precios de venta manteniendo intacto tu margen de ganancia configurado, redondeando automáticamente al entero más cercano.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setApplied(true)}
+              className="bg-primary hover:opacity-90 text-primary-foreground font-black text-xs py-3.5 px-6 rounded-xl shadow-md flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <Zap className="w-4 h-4" />
+              <span>Simular Aumento Masivo (+{simPercent}%)</span>
+            </button>
+          </div>
+
+          {/* Tarjeta de resultado interactivo */}
+          <div className="lg:col-span-6">
+            <div className="bg-secondary/40 border-2 border-border rounded-2xl p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-border pb-3 text-xs">
+                <span className="font-bold text-muted-foreground uppercase">Artículo de Muestra</span>
+                <span className="font-mono text-primary font-bold">RUBRO: BEBIDAS</span>
+              </div>
+
+              <div>
+                <h4 className="font-black text-lg">Aperitivo Fernet Branca 750ml</h4>
+                <p className="text-xs text-muted-foreground">Código de Barras: 779000123456</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="p-3.5 rounded-xl bg-card border border-border">
+                  <span className="text-[10px] text-muted-foreground font-bold uppercase block">
+                    Precio Anterior
+                  </span>
+                  <span className="text-lg font-black text-muted-foreground line-through">
+                    {formatPrice(samplePrice, Math.round(samplePrice / 1100))}
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-card border-2 border-primary">
+                  <span className="text-[10px] text-primary font-bold uppercase block">
+                    Nuevo Precio (+{simPercent}%)
+                  </span>
+                  <span className="text-lg font-black text-primary">
+                    {formatPrice(newPrice, Math.round(newPrice / 1100))}
+                  </span>
+                </div>
+              </div>
+
+              {applied && (
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs font-bold text-center animate-fadeIn">
+                  ✓ Se actualizaron 148 artículos de esta categoría en la nube con éxito.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PLANES CLOUD & RESERVA DE BETA */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        {/* LADO IZQUIERDO: Tarjetas de Planes */}
+        <div className="lg:col-span-7 space-y-6">
+          <div>
+            <span className="text-xs font-black uppercase tracking-widest text-primary">
+              Suscripciones SaaS
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black mt-1">
+              Planes Cloud Flexibles (Cancela cuando quieras)
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {brandConfig.cloudPosPlans.map((plan) => {
+              const discount = billingCycle === "annual" ? 0.8 : 1;
+              const displayARS = Math.round(plan.priceARS * discount);
+              const displayUSD = Math.round(plan.priceUSD * discount);
+
+              return (
+                <div
+                  key={plan.id}
+                  className={`bg-card border rounded-3xl p-6 sm:p-7 transition-all ${
+                    plan.highlighted
+                      ? "border-2 border-primary shadow-lg"
+                      : "border-border hover:border-primary/40 shadow-sm"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+                      {plan.badge}
+                    </span>
+                    <span className="text-xs text-muted-foreground font-bold">
+                      /{plan.billingType}
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <div>
+                      <h3 className="text-xl font-black">{plan.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{plan.description}</p>
+                    </div>
+                    <span className="text-2xl font-black text-primary">
+                      {formatPrice(displayARS, displayUSD)}
+                    </span>
+                  </div>
+
+                  <ul className="mt-5 space-y-2 text-xs">
+                    {plan.features.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* LADO DERECHO: Formulario de Acceso Anticipado */}
+        <div className="lg:col-span-5 bg-card border-2 border-primary/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl lg:sticky lg:top-24">
+          <div className="border-b border-border pb-4">
+            <span className="text-[10px] font-black uppercase text-primary tracking-wider block">
+              Lanzamiento Exclusivo
+            </span>
+            <h3 className="text-xl font-black">Sumate a la Lista de Espera Beta</h3>
+            <p className="text-xs text-muted-foreground mt-1">
+              Estamos abriendo cupos reducidos para comercios de confianza con un **50% de descuento durante los primeros 3 meses**.
+            </p>
+          </div>
+
+          <form onSubmit={handleWaitlistSubmit} className="space-y-4 text-xs">
+            <div>
+              <label className="font-bold text-foreground block mb-1.5">
+                Nombre de tu Comercio o Negocio:
+              </label>
+              <input
+                type="text"
+                required
+                value={shopName}
+                onChange={(e) => setShopName(e.target.value)}
+                placeholder="Ej. Almacén Don Juan / Fiambrería Centro"
+                className="w-full p-3 rounded-xl bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-medium"
+              />
+            </div>
+
+            <div>
+              <label className="font-bold text-foreground block mb-1.5">
+                Rubro Principal:
+              </label>
+              <select
+                value={shopCategory}
+                onChange={(e) => setShopCategory(e.target.value)}
+                className="w-full p-3 rounded-xl bg-secondary/50 border border-border text-foreground focus:outline-none focus:border-primary font-medium cursor-pointer"
+              >
+                <option value="almacen">Almacén / Kiosco / Minimercado</option>
+                <option value="fiambreria">Fiambrería / Quesería / Dietética</option>
+                <option value="quimica">Química / Limpieza / Perfumería</option>
+                <option value="mayorista">Distribuidora / Venta Mayorista</option>
+                <option value="otro">Otro Rubro Comercial</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-black text-xs sm:text-sm py-4 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] cursor-pointer"
+            >
+              <MessageCircle className="w-5 h-5 fill-slate-950" />
+              <span>Reservar Mi Lugar por WhatsApp</span>
+            </button>
+          </form>
+
+          <div className="pt-2 text-center">
+            <span className="text-[11px] text-muted-foreground block">
+              Sin tarjeta de crédito requerida · Contacto directo con el desarrollador
+            </span>
+          </div>
+        </div>
+      </section>
+      {/* SECCIÓN DE CASOS REALES Y COMENTARIOS: POS WEB */}
+      <section className="space-y-8 pt-8 border-t border-border">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Casos de Uso en la Nube
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">
+            Dueños que controlan su local desde el celular
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            La tranquilidad de entrar desde cualquier dispositivo y saber exactamente cuánto dinero hay en la caja.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Caso 1: Kiosco y Polirrubro */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Polirrubro & Kiosco Central</h4>
+                <span className="text-xs text-muted-foreground">Atención en 2 turnos con empleados</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Cloud Activo
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "No estoy todo el día en el local. Con el sistema web abro el celular desde mi casa y veo cuántas ventas se hicieron en el turno mañana y el turno tarde. El cierre de caja diario cuadró desde el primer día."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Beneficio principal:</span>
+              <strong className="text-primary">Control de caja y turnos desde el teléfono</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                D
+              </div>
+              <div>
+                <strong className="text-foreground block">Diego M.</strong>
+                <span>Comerciante · CABA</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Caso 2: Dietética y Almacén Natural */}
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h4 className="font-bold text-base text-foreground">Dietética Raíces Verdes</h4>
+                <span className="text-xs text-muted-foreground">Venta por mayor y menor en mostrador</span>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+                Plan Comercio
+              </span>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              "La libreta de fiado digital es genial. Antes teníamos un cuaderno con hojas sueltas que a veces se perdían. Ahora busco el nombre del cliente, le cargo lo que se llevó y cuando viene a pagar me muestra el saldo exacto."
+            </p>
+
+            <div className="p-3 bg-secondary/50 rounded-xl text-xs flex justify-between font-medium">
+              <span>Beneficio principal:</span>
+              <strong className="text-primary">Fin de las anotaciones en papel</strong>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-black flex items-center justify-center">
+                V
+              </div>
+              <div>
+                <strong className="text-foreground block">Valeria P.</strong>
+                <span>Dueña · Ramos Mejía</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+===== src/components/layout/Footer.tsx =====
+"use client";
+
+import Link from "next/link";
+import { brandConfig } from "@/config/brandConfig";
+import { Code2, MessageCircle, MapPin, Mail, ArrowUpRight } from "lucide-react";
+
+export function Footer() {
+  const waUrl = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
+    "Hola ADREV! Vi tu plataforma web y quiero consultar por un desarrollo / Sistema POS."
+  )}`;
+
+  return (
+    <footer className="theme-bg-surface border-t theme-border pt-14 pb-10 px-4 mt-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b theme-border">
+        
+        {/* Columna 1: Identidad ADREV */}
+        <div className="md:col-span-2 space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black">
+              <Code2 className="w-5 h-5 stroke-[2.5]" />
+            </div>
+            <span className="font-black text-xl tracking-tight theme-text-main">
+              {brandConfig.brand.name}{" "}
+              <span className="text-emerald-500 text-sm font-bold">
+                {brandConfig.brand.suffix}
+              </span>
+            </span>
+          </div>
+          <p className="theme-text-muted text-xs sm:text-sm max-w-md leading-relaxed">
+            {brandConfig.brand.slogan}. Desarrollamos desde Landing Pages de alta conversión hasta Catálogos Mayoristas B2B Marca Blanca y Software POS de escritorio.
+          </p>
+        </div>
+
+        {/* Columna 2: Pestañas del Sitio */}
+        <div>
+          <h4 className="font-extrabold text-xs uppercase tracking-wider theme-text-main mb-4">
+            Navegación
+          </h4>
+          <ul className="space-y-2.5 text-xs font-medium theme-text-muted">
+            {brandConfig.navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-emerald-400 transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Columna 3: Contacto Directo */}
+        <div>
+          <h4 className="font-extrabold text-xs uppercase tracking-wider theme-text-main mb-4">
+            Contacto Directo
+          </h4>
+          <ul className="space-y-2.5 text-xs theme-text-muted">
+            <li className="flex items-center gap-2">
+              <Mail className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>{brandConfig.brand.email}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>{brandConfig.brand.location}</span>
+            </li>
+            <li className="pt-2">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-emerald-400 font-extrabold hover:underline"
+              >
+                <span>Hablar por WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs theme-text-muted gap-2">
+        <p>© {new Date().getFullYear()} {brandConfig.brand.name}. Todos los derechos reservados.</p>
+        <p>Desarrollado con Next.js, TypeScript & Tauri Architecture.</p>
+      </div>
+
+      {/* Botón Flotante de WhatsApp siempre visible */}
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 p-4 rounded-full shadow-2xl flex items-center gap-2 group transition-all hover:scale-105"
+        aria-label="Contactar por WhatsApp"
+      >
+        <MessageCircle className="w-6 h-6 fill-slate-950" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap text-xs font-black pr-0 group-hover:pr-2">
+          Consultar a ADREV
+        </span>
+      </a>
+    </footer>
+  );
+}
+===== src/components/layout/Navbar.tsx =====
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { theme, toggleTheme, currency, setCurrency } = useApp();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+        
+        {/* Identidad ADREV */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="flex items-center gap-2">
+            <span className="font-extrabold text-lg tracking-tight text-foreground">
+              {brandConfig.brand.name}
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground border-l border-border pl-2">
+              SOFTWARE LAB
+            </span>
+          </div>
+        </Link>
+
+        {/* Pestañas de Navegación Técnica */}
+        <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold">
+          {brandConfig.navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative py-1 transition-colors flex items-center gap-1.5 ${
+                  isActive
+                    ? "text-foreground font-bold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span>{link.label}</span>
+                {link.badge && (
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded border border-border bg-secondary text-secondary-foreground">
+                    {link.badge}
+                  </span>
+                )}
+                {isActive && (
+                  <span className="absolute -bottom-[21px] left-0 right-0 h-[2px] bg-primary" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Controles de Utilidad */}
+        <div className="flex items-center gap-2.5">
+          {/* Selector ARS / USD */}
+          <div className="hidden sm:flex items-center border border-border rounded bg-secondary/40 p-0.5 text-[11px] font-mono">
+            <button
+              type="button"
+              onClick={() => setCurrency("ARS")}
+              className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+                currency === "ARS"
+                  ? "bg-background text-foreground shadow-xs font-bold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              ARS
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency("USD")}
+              className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+                currency === "USD"
+                  ? "bg-background text-foreground shadow-xs font-bold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              USD
+            </button>
+          </div>
+
+          {/* Toggle Modo Claro / Oscuro */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Cambiar tema"
+            className="p-2 rounded border border-border bg-card hover:bg-secondary transition-colors cursor-pointer text-foreground"
+          >
+            {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
+
+          {/* Botón Acción Principal */}
+          <Link
+            href="/cotizador-web"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-foreground text-background font-semibold text-xs px-3.5 py-2 rounded hover:opacity-90 transition-opacity"
+          >
+            <span>Cotizar Proyecto</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+
+          {/* Mobile Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded border border-border text-foreground"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Menú Mobile */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-background border-b border-border px-4 py-4 space-y-2">
+          {brandConfig.navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between px-3 py-2 rounded text-xs font-semibold ${
+                  isActive
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span>{link.label}</span>
+                {link.badge && (
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded border border-border">
+                    {link.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </header>
+  );
+}
+===== src/config/brandConfig.ts =====
+import { WebPlan, AddonModule, PosPlan } from "@/types/agency";
+
+export const brandConfig = {
+  brand: {
+    name: "ADREV",
+    suffix: "SOFTWARE & SYSTEMS",
+    slogan: "Desarrollo de Software Comercial, Catálogos Web y Sistemas de Gestión POS",
+    whatsapp: "5491173568035",
+    email: "contacto@adrev.dev",
+    location: "Buenos Aires, Argentina",
+  },
+
+  // ÚNICAS 4 OPCIONES EN EL NAVBAR
+  navLinks: [
+    { href: "/", label: "Inicio" },
+    { href: "/desarrollo-web", label: "Desarrollo Web" },
+    { href: "/pos-escritorio", label: "POS Escritorio" },
+    { href: "/pos-online", label: "POS Web" },
+  ],
+
+  techStack: [
+    "Next.js 16 App Router",
+    "React 19",
+    "TypeScript",
+    "Tauri (Windows Desktop)",
+    "SQLite Local & Cloud",
+    "Sincronización Excel / Sheets",
+    "Código Propio Sin Comisiones",
+  ],
+
+  // 1. PLANES DE DESARROLLO WEB
+  webPlans: [
+    {
+      id: "landing-pro",
+      tier: "INICIAL",
+      name: "Página Web de Presentación",
+      tagline: "Ideal para captar clientes en Google o Instagram con contacto directo a WhatsApp.",
+      priceARS: 180000,
+      priceUSD: 160,
+      deliveryTime: "5 a 7 días hábiles",
+      idealFor: "Profesionales, marcas personales, lanzamientos y servicios locales.",
+      features: [
+        "Diseño moderno adaptado a celulares y computadoras",
+        "Carga instantánea en menos de 1 segundo",
+        "Botón directo de contacto a tu WhatsApp",
+        "Sección de servicios, beneficios y preguntas frecuentes",
+        "Aparición en Google (SEO inicial)",
+      ],
+      paymentPlan: "50% de anticipo al iniciar · 50% contra entrega final",
+    },
+    {
+      id: "corporate-ecom",
+      tier: "PROFESIONAL",
+      name: "Web con Catálogo Completo",
+      tagline: "Mostrá todo lo que vendés con buscador, fotos y carrito de compras.",
+      priceARS: 420000,
+      priceUSD: 380,
+      deliveryTime: "10 a 14 días hábiles",
+      idealFor: "Comercios minoristas, distribuidores chicos o marcas de indumentaria.",
+      features: [
+        "Catálogo completo con buscador rápido y categorías",
+        "Carrito de compras con pedido ordenado a WhatsApp",
+        "Páginas dedicadas (Inicio, Catálogo, Nosotros, Contacto)",
+        "Configuración de dominio propio (.com o .com.ar)",
+        "Certificado de seguridad SSL incluido",
+      ],
+      paymentPlan: "50% anticipo · 25% avance · 25% al publicar",
+    },
+    {
+      id: "b2b-whitelabel",
+      tier: "MAYORISTAS & DISTRIBUIDORAS",
+      name: "Catálogo Mayorista con Doble Lista",
+      tagline: "Diseñado para distribuidoras que venden por bulto y por unidad.",
+      priceARS: 780000,
+      priceUSD: 690,
+      deliveryTime: "14 a 20 días hábiles",
+      idealFor: "Distribuidoras de alimentos, bebidas, fiambres, químicas o ferreterías.",
+      popular: true,
+      features: [
+        "Doble precio automático: por bulto cerrado (mayorista) y por unidad",
+        "Soporte para fiambres y quesos al peso (precio x kilo)",
+        "Panel interno para cambiar precios subiendo tu Excel en 10 segundos",
+        "Control de compra mínima para evitar pedidos chicos",
+        "Los clientes arman pedidos de 30 artículos sin que la página se tilde",
+      ],
+      paymentPlan: "40% anticipo · 30% contra prueba en vivo · 30% entrega final",
+    },
+    {
+      id: "enterprise-custom",
+      tier: "ENTERPRISE",
+      name: "Plataforma con Cuentas de Clientes",
+      tagline: "Sistemas complejos con login, listas de precios exclusivas y ruteo de vendedores.",
+      priceARS: 1200000,
+      priceUSD: 1050,
+      deliveryTime: "25 a 35 días hábiles",
+      idealFor: "Empresas consolidadas, franquicias y distribuidoras con equipo de viajantes.",
+      features: [
+        "Acceso con usuario y contraseña para clientes VIP",
+        "Precios mayoristas ocultos al público general",
+        "Ruteo de pedidos por zona geográfica o vendedor asignado",
+        "Descarga de presupuestos en PDF con logo de tu empresa",
+        "Base de datos en la nube y panel gerencial",
+      ],
+      paymentPlan: "Plan en etapas por hitos de entrega certificados",
+    },
+  ] as WebPlan[],
+
+  // 2. MÓDULOS DEL COTIZADOR
+  addonModules: [
+    {
+      id: "mod-sheets",
+      name: "Sincronización directa con Excel / Google Sheets",
+      description: "Actualizá precios y stock de cientos de productos en 5 segundos.",
+      priceARS: 120000,
+      priceUSD: 110,
+      category: "automation",
+    },
+    {
+      id: "mod-dual-price",
+      name: "Motor de Doble Precio (Mayorista x Cantidad / Minorista x Unidad)",
+      description: "Descuento automático en el carrito al superar X cantidad de unidades.",
+      priceARS: 150000,
+      priceUSD: 135,
+      category: "b2b",
+    },
+    {
+      id: "mod-vendors",
+      name: "Ruteo de Vendedores por Zona Geográfica",
+      description: "El cliente elige su localidad y el pedido va al WhatsApp del vendedor de esa ruta.",
+      priceARS: 160000,
+      priceUSD: 140,
+      category: "b2b",
+    },
+    {
+      id: "mod-login",
+      name: "Sistema de Login y Cuentas para Clientes",
+      description: "Acceso protegido para ver precios mayoristas y repetir pedidos anteriores.",
+      priceARS: 280000,
+      priceUSD: 250,
+      category: "auth",
+    },
+    {
+      id: "mod-pdf",
+      name: "Descarga de Presupuestos Oficiales en PDF",
+      description: "Generación de remitos y presupuestos membretados con tu logo.",
+      priceARS: 90000,
+      priceUSD: 80,
+      category: "automation",
+    },
+  ] as AddonModule[],
+
+  // 3. PLANES POS ESCRITORIO
+  posPlans: [
+    {
+      id: "pos-mensual",
+      name: "Licencia Mensual de Mostrador",
+      badge: "SIN INVERSIÓN INICIAL",
+      priceARS: 30000,
+      priceUSD: 28,
+      billingType: "por mes",
+      description: "El programa instalado en tu PC. Funciona siempre, incluso si se corta internet.",
+      features: [
+        "100% independiente de internet (no depende del Wi-Fi de tu local)",
+        "Cobro por unidad y pesables por kilo o gramos",
+        "Semáforo que avisa en rojo cuando quedan 4 o menos unidades",
+        "Emisión de tickets PDF con el nombre y logo de tu negocio",
+        "Soporte técnico y actualizaciones incluidas",
+      ],
+    },
+    {
+      id: "pos-perpetuo",
+      name: "Licencia Definitiva (Pago Único)",
+      badge: "EL MÁS ELEGIDO · SIN ALQUILER",
+      priceARS: 240000,
+      priceUSD: 210,
+      billingType: "pago único de por vida",
+      description: "Comprás el software una sola vez y es tuyo para siempre, sin cuotas mensuales obligatorias.",
+      highlighted: true,
+      features: [
+        "Todo lo del plan mensual sin vencimiento de por vida",
+        "Cuentas con roles: Dueño (acceso total) y Empleados (sin permisos de borrar)",
+        "Caja Negra de Auditoría: registra qué empleado vendió, anuló o modificó stock",
+        "Exportación de reportes de ventas y recaudación a Excel",
+        "Personalización con el logo de tu comercio en todo el sistema",
+      ],
+    },
+  ] as PosPlan[],
+
+  // 4. PLANES POS CLOUD WEB
+  cloudPosPlans: [
+    {
+      id: "cloud-starter",
+      name: "Plan Web Inicial",
+      badge: "EN EL NAVEGADOR",
+      priceARS: 18000,
+      priceUSD: 16,
+      billingType: "por mes",
+      description: "Controlá tu caja y stock desde el celular o cualquier PC sin instalar nada.",
+      features: [
+        "Entrás directo desde Chrome en el celular, tablet o PC",
+        "Control de apertura y cierre de caja diario",
+        "Aumento masivo de precios por porcentaje en todo un rubro en 5 segundos",
+        "Lector de código de barras USB compatible",
+        "Copias de seguridad automáticas en la nube",
+      ],
+    },
+    {
+      id: "cloud-pro",
+      name: "Plan Web Comercio Completo",
+      badge: "CONTROL TOTAL",
+      priceARS: 34000,
+      priceUSD: 30,
+      billingType: "por mes",
+      description: "Para comercios con empleados que quieren controlar las ventas en vivo desde su casa.",
+      highlighted: true,
+      features: [
+        "Múltiples empleados cobrando en paralelo sincronizados en vivo",
+        "Monitoreo en tiempo real de cuánto dinero hay en caja desde tu teléfono",
+        "Libreta de fiado digital (cuentas corrientes de clientes)",
+        "Cobro mixto: Efectivo, Transferencia, QR y Tarjeta",
+        "Reportes gerenciales descargables a Excel",
+      ],
+    },
+  ] as PosPlan[],
+};
+===== src/context/AppContext.tsx =====
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { Currency, ThemeMode } from "@/types/agency";
+
+interface AppContextType {
+  theme: ThemeMode;
+  toggleTheme: () => void;
+  currency: Currency;
+  setCurrency: (c: Currency) => void;
+  formatPrice: (ars: number, usd: number) => string;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [currency, setCurrency] = useState<Currency>("ARS");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("adrev_theme") as ThemeMode | null;
+    const initial = saved === "light" ? "light" : "dark";
+    setTheme(initial);
+    if (initial === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    if (next === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("adrev_theme", next);
+  };
+
+  const formatPrice = (ars: number, usd: number) => {
+    if (currency === "ARS") {
+      return `$${ars.toLocaleString("es-AR")} ARS`;
+    }
+    return `USD $${usd.toLocaleString("en-US")}`;
+  };
+
+  return (
+    <AppContext.Provider value={{ theme, toggleTheme, currency, setCurrency, formatPrice }}>
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export function useApp() {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error("useApp debe usarse dentro de un AppProvider");
+  }
+  return context;
+}
+===== src/types/agency.ts =====
+export type Currency = "ARS" | "USD";
+export type ThemeMode = "dark" | "light";
+
+export interface WebPlan {
+  id: string;
+  tier: string;
+  name: string;
+  tagline: string;
+  priceARS: number;
+  priceUSD: number;
+  deliveryTime: string;
+  idealFor: string;
+  popular?: boolean;
+  features: string[];
+  paymentPlan: string;
+}
+
+export interface AddonModule {
+  id: string;
+  name: string;
+  description: string;
+  priceARS: number;
+  priceUSD: number;
+  category: "b2b" | "auth" | "automation";
+}
+
+export interface PosPlan {
+  id: string;
+  name: string;
+  badge: string;
+  priceARS: number;
+  priceUSD: number;
+  billingType: string;
+  description: string;
+  highlighted?: boolean;
+  features: string[];
+}

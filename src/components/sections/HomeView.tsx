@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ContactForm } from "@/components/shared/ContactForm";
 import { brandConfig } from "@/config/brandConfig";
 import { useApp } from "@/context/AppContext";
 import {
@@ -238,34 +239,49 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 4. CTA DE CIERRE (EN FASE 3 SUMAREMOS AQUÍ EL FORMULARIO DE EMAIL) */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20">
-        <div className="bg-card border border-border rounded-2xl p-8 sm:p-10 text-center space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-            ¿No sabés qué opción conviene más para tu negocio?
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-            Contame brevemente qué vendés y cómo trabajás hoy. Te recomiendo la
-            opción más práctica sin compromiso.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl flex items-center gap-2 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Consultar por WhatsApp</span>
-            </a>
-            <a
-              href={`mailto:${brandConfig.brand.email}?subject=${encodeURIComponent(
-                "Consulta desde la web de ADREV"
-              )}`}
-              className="bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors"
-            >
-              Enviar un correo
-            </a>
+      {/* 4. CONTACTO DIRECTO (WHATSAPP + FORMULARIO DE EMAIL) */}
+      <section
+        id="contacto"
+        className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20"
+      >
+        <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
+              Contacto directo
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+              Contame qué necesitás para tu negocio
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Podés enviarme un mensaje desde este formulario o escribirme
+              directo por WhatsApp. Respondo personalmente sin compromiso.
+            </p>
+
+            <div className="pt-2 space-y-3">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Escribir por WhatsApp</span>
+              </a>
+
+              <p className="text-xs text-muted-foreground">
+                Correo directo:{" "}
+                <a
+                  href={`mailto:${brandConfig.brand.email}`}
+                  className="text-foreground font-medium hover:underline break-all"
+                >
+                  {brandConfig.brand.email}
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
         </div>
       </section>

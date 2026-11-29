@@ -1,0 +1,19 @@
+# ADREV — Diseño de Páginas Web y Sistemas de Gestión POS
+
+> ADREV desarrolla páginas web a medida, catálogos online con pedido a WhatsApp y sistemas de gestión de ventas (POS instalable sin internet para Windows y POS 100% online en el navegador) para comercios, PyMEs y distribuidoras en Argentina.
+
+## Servicios principales
+
+- [Inicio](https://adrev.vercel.app/): Resumen de soluciones web y sistemas de punto de venta.
+- [Diseño de Páginas Web y Catálogos](https://adrev.vercel.app/desarrollo-web): Páginas de presentación, tiendas/catálogos con pedido a WhatsApp y catálogos mayoristas con doble lista de precios y actualización desde Excel.
+- [Sistema de Gestión POS Escritorio](https://adrev.vercel.app/pos-escritorio): Programa instalable para Windows que funciona 100% sin internet, con ventas por unidad y por kilo, alertas de stock, roles de usuarios y tickets PDF.
+- [Sistema de Gestión POS Web](https://adrev.vercel.app/pos-online): Sistema de ventas, caja y stock 100% online accesible desde celular, tablet o PC, con múltiples cajas, aumentos masivos por rubro y libreta digital de fiados.
+- [Cotizador Web Interactivo](https://adrev.vercel.app/cotizador-web): Calculadora transparente para estimar el presupuesto de una página web o catálogo según módulos.
+
+## Contacto y ubicación
+
+- Ubicación: Buenos Aires, Argentina
+- Correo electrónico: telloagustinadriel@gmail.com
+- WhatsApp: +54 9 11 7356-8035
+- Política de Privacidad: https://adrev.vercel.app/privacidad
+- Términos y Condiciones: https://adrev.vercel.app/terminos

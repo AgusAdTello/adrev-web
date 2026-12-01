@@ -4,6 +4,9 @@ import { brandConfig } from "@/config/brandConfig";
 // Límite de peticiones en memoria por IP (5 envíos cada 15 minutos)
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_MAX_ENTRIES = 1000;
+const MAX_IP_KEY_LENGTH = 64;
+const MAX_BODY_BYTES = 16_384;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
 const ALLOWED_SERVICES = new Set([
@@ -14,16 +17,35 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
+  const vercelIp = req.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim();
+  if (vercelIp) return vercelIp.slice(0, MAX_IP_KEY_LENGTH);
+
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp.slice(0, MAX_IP_KEY_LENGTH);
+
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0].trim();
+  if (forwarded) return forwarded.slice(0, MAX_IP_KEY_LENGTH);
+
+  return "unknown";
 }
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  for (const [key, value] of ipHits) {
+    if (now > value.resetAt) {
+      ipHits.delete(key);
+    }
+  }
+
   const entry = ipHits.get(ip);
 
-  if (!entry || now > entry.resetAt) {
+  if (!entry) {
+    if (ipHits.size >= RATE_LIMIT_MAX_ENTRIES) {
+      const oldestKey = ipHits.keys().next().value;
+      if (oldestKey !== undefined) {
+        ipHits.delete(oldestKey);
+      }
+    }
     ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
     return false;
   }
@@ -58,8 +80,41 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    const contentLengthHeader = req.headers.get("content-length");
+    if (contentLengthHeader !== null) {
+      const contentLength = Number(contentLengthHeader);
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return NextResponse.json(
+          { error: "La solicitud excede el tamaño máximo permitido." },
+          { status: 413 }
+        );
+      }
+    }
+
+    const rawBody = await req.text().catch(() => null);
+    if (rawBody === null) {
+      return NextResponse.json(
+        { error: "Los datos enviados no son válidos." },
+        { status: 400 }
+      );
+    }
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "La solicitud excede el tamaño máximo permitido." },
+        { status: 413 }
+      );
+    }
+
+    let body: Record<string, unknown> | null = null;
+    try {
+      const parsed: unknown = JSON.parse(rawBody);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        body = parsed as Record<string, unknown>;
+      }
+    } catch {
+      body = null;
+    }
+    if (!body) {
       return NextResponse.json(
         { error: "Los datos enviados no son válidos." },
         { status: 400 }
@@ -86,7 +141,7 @@ export async function POST(req: NextRequest) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailRegex.test(email) || email.length > 120) {
+    if (email.length > 120 || !emailRegex.test(email)) {
       fieldErrors.email = "Ingresá un correo electrónico válido.";
     }
 
@@ -135,17 +190,20 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
+    const safeSubjectName = name.replace(/[\r\n]+/g, " ").trim();
+
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
         reply_to: email,
-        subject: `[ADREV] Consulta de ${name} - ${service}`,
+        subject: `[ADREV] Consulta de ${safeSubjectName} - ${service}`,
         html: htmlBody,
       }),
     });

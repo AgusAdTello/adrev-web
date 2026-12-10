@@ -19,31 +19,31 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#090c10",
-          color: "#f0f4f8",
+          background: "#f6f5f0",
+          color: "#141413",
           fontFamily: "sans-serif",
-          borderTop: "10px solid #38bdf8",
+          borderTop: "10px solid #141413",
         }}
       >
         {/* Cabecera */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
-              width: 52,
-              height: 52,
-              borderRadius: 26,
-              background: "#38bdf8",
-              color: "#090c10",
+              width: 48,
+              height: 48,
+              borderRadius: 24,
+              background: "#141413",
+              color: "#f6f5f0",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 28,
+              fontSize: 26,
               fontWeight: 700,
             }}
           >
             A
           </div>
-          <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: -0.5 }}>
+          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.5 }}>
             ADREV
           </span>
         </div>
@@ -54,15 +54,16 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 56,
               fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: -1.5,
+              lineHeight: 1.06,
+              letterSpacing: -1.8,
               maxWidth: 980,
             }}
           >
-            Páginas Web y Sistemas POS para comercios y distribuidoras
+            Páginas web y sistemas de ventas hechos para trabajar sin vueltas
           </div>
-          <div style={{ fontSize: 26, color: "#94a3b8", maxWidth: 920 }}>
-            Catálogos online, ADREV-ON multi-sucursal y POS Escritorio sin internet.
+          <div style={{ fontSize: 25, color: "#585752", maxWidth: 900 }}>
+            Catálogos mayoristas, ADREV-ON multi-sucursal y POS Escritorio sin
+            internet.
           </div>
         </div>
 
@@ -72,15 +73,15 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(226, 238, 250, 0.14)",
+            borderTop: "1px solid rgba(20, 20, 19, 0.14)",
             paddingTop: 24,
             fontSize: 22,
-            color: "#7dd3fc",
+            color: "#1d4ed8",
             fontWeight: 600,
           }}
         >
           <span>adrev.vercel.app · adrev-on.vercel.app</span>
-          <span style={{ color: "#94a3b8", fontWeight: 500 }}>
+          <span style={{ color: "#585752", fontWeight: 500 }}>
             Buenos Aires, Argentina
           </span>
         </div>

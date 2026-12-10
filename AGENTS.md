@@ -15,35 +15,31 @@ Sitio comercial de **ADREV** (Desarrollo Web y Sistemas de Gestión POS en Bueno
 
 ## Stack y arquitectura real
 - **Framework**: Next.js 16 (App Router) + React 19 + TypeScript 5 + Tailwind CSS v4 (`@tailwindcss/postcss`, variante oscura `@custom-variant dark (&:is(.dark *))`) + Zod v4.
-- **Configuración centralizada**: `src/config/brandConfig.ts` concentra marca, navegación, links legales, `adrevOn` (URLs y planes sincronizados con `adrev-on`), planes web (`webPlans` con `includedAddons`), módulos (`addonModules`) y licencias POS Escritorio (`posPlans`). **No hardcodear precios, teléfonos ni correos dentro de componentes**: leer siempre desde `brandConfig`.
+- **Configuración centralizada**:
+  - `src/config/brandConfig.ts`: marca, navegación, links legales, `adrevOn` (URLs y planes sincronizados con `adrev-on`), `webPlans`, `addonModules` y `posPlans`. **No hardcodear precios, teléfonos ni correos dentro de componentes**.
+  - `src/config/showcaseMedia.ts`: catálogo de capturas y videos reales servidos desde `public/showcase/pos-online/`, `public/showcase/pos-escritorio/` y `public/showcase/desarrollo-web/`.
 - **Estructura**:
   - `src/app/`: rutas App Router (`/`, `/desarrollo-web`, `/cotizador-web`, `/pos-escritorio`, `/pos-online`, `/gracias`, `/privacidad`, `/terminos`) + metadata/SEO (`sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `icon.tsx`).
   - `src/app/api/contact/route.ts`: endpoint de contacto.
   - `src/lib/theme/colorimetry.ts`: motor de presets, colorimetría custom y contraste WCAG 2.1.
-  - `src/components/previews/`: previews interactivos reales (`EcosystemShowcase.tsx`, `AdrevOnPreview.tsx`, `CatalogPreview.tsx`, `DesktopPosPreview.tsx`).
+  - `src/components/shared/ProductMediaShowcase.tsx`: visor reutilizable de capturas/videos reales con pestañas de módulos, botón de pausa en videos y Lightbox `<dialog closedby="any">`.
   - `src/components/sections/`: vistas principales por página.
   - `src/components/layout/`, `src/components/shared/`, `src/components/seo/`, `src/components/analytics/`.
   - `src/types/agency.ts` y `src/context/AppContext.tsx` (estado persistido vía `useSyncExternalStore`, sin `setState` síncrono en `useEffect`).
 
 ## Sistema de diseño (Ver `DESIGN.md`)
-- **Tokens obligatorios (`src/app/globals.css` + `colorimetry.ts`)**:
-  - Usar variables semánticas (`bg-background`, `text-foreground`, `bg-card`, `bg-primary`, `text-brand-text`, `border-border`, `text-muted-foreground`, `.glass-surface`, `.glass-pill`, `.auto-contrast-accent`).
-  - Nunca volver a hardcodear el verde fijo `#006239` ni colores estáticos dentro de componentes; toda la colorimetría debe responder a los presets y al color personalizado.
-  - Tipografías: `--font-sans` (`Plus Jakarta Sans`) y `--font-mono` (`JetBrains Mono` con `tabular-nums` para cifras).
-- **Modo claro y modo oscuro**: verificar contraste AA/AAA en ambos modos y en todos los presets.
-- **Copywriting**: español argentino natural, directo y comercial (`humanizer`). Sin emojis de relleno, sin signos de exclamación en UI, sin guiones largos repetitivos y sin etiquetas all-caps con tracking exagerado.
+- **Primera impresión y tokens**: preset por defecto `grafito-hueso` en modo claro (`#f6f5f0` / `#141413` / `#1d4ed8`). Glassmorphism restringido solo a navegación flotante (`.glass-pill`) y popovers/avisos flotantes (`.glass-floating`). El resto de tarjetas usa superficies sólidas limpias (`bg-card border border-border`).
+- **Prohibiciones Anti-AI Slop**: no crear demos falsas dibujadas en código, no usar badges píldora con puntos titilando en el hero, no usar grillas de 3 tarjetas clonadas con íconos en cajas de color y no aplicar `hover:scale` ni sombras luminosas.
+- **Copywriting**: español argentino natural y directo (`humanizer`). Sin clichés de agencia, sin guiones largos repetitivos y sin signos de exclamación en UI.
 
 ## Seguridad y API
-- Mantener en cualquier Route Handler los estándares de `src/app/api/contact/route.ts`:
-  - Validación estricta con **Zod** (`.strict()`), verificación de `Content-Type: application/json`, verificación same-origin (`Origin`/`Referer`), límite `MAX_BODY_BYTES`, rate limiting por IP, antispam (`website` + `startedAt > 0` y ventana mínima) y escape HTML (`escapeHtml`) antes de enviar correos con Resend.
-  - Nota de arquitectura: el rate limit en memoria (`Map`) es por instancia serverless; en producción complementar con reglas WAF / Rate Limiting de Vercel Firewall.
-  - Nunca exponer secretos (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`) ni stack traces al cliente.
+- Mantener en `next.config.ts` los headers de seguridad incluyendo `media-src 'self'` en CSP para los videos locales en `public/showcase/`.
+- Mantener en cualquier Route Handler los estándares de `src/app/api/contact/route.ts` (Zod `.strict()`, `Content-Type`, same-origin, `MAX_BODY_BYTES`, rate limit por IP, antispam y `escapeHtml`).
 
 ## SEO técnico mínimo en cada página nueva
 - Exportar `metadata` propia (`title`, `description`, `alternates.canonical`) y verificar inclusión en `src/app/sitemap.ts`.
 - Respetar jerarquía única de encabezados (`h1` único por página) y datos estructurados (`StructuredData.tsx`).
-- Priorizar Server Components por defecto; usar `"use client"` solo donde haya estado o interacción real.
 
 ## Verificación antes de dar por terminado
 1. Ejecutar `npx.cmd tsc --noEmit`, `npm.cmd run lint` y `npm.cmd run build` sin errores ni warnings.
-2. Verificar en desktop y mobile (modo claro y oscuro + cambio de colorimetría) usando el navegador integrado.
+2. Verificar en desktop y mobile (1440px y 390px) usando el navegador integrado.

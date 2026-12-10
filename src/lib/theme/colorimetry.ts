@@ -31,8 +31,8 @@ export interface ColorPreset {
 }
 
 export const DEFAULT_PALETTE_ID: Exclude<PalettePresetId, "custom"> =
-  "obsidiana-cian";
-export const DEFAULT_CUSTOM_ACCENT = "#38bdf8";
+  "grafito-hueso";
+export const DEFAULT_CUSTOM_ACCENT = "#1d4ed8";
 
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -203,6 +203,51 @@ export function ensureReadableAccentText(
 }
 
 export const COLOR_PRESETS: ColorPreset[] = [
+  {
+    id: "grafito-hueso",
+    name: "Grafito y Hueso",
+    description: "Papel hueso, tinta grafito y un acento azul técnico",
+    swatchDark: "#93c5fd",
+    swatchLight: "#1d4ed8",
+    dark: {
+      background: "#111110",
+      foreground: "#f2f1ec",
+      card: "#181816",
+      surfaceElevated: "#22221f",
+      secondary: "#20201d",
+      secondaryForeground: "#e6e5df",
+      muted: "#1b1b18",
+      mutedForeground: "#9e9c94",
+      primary: "#f2f1ec",
+      primaryHover: "#ffffff",
+      primaryForeground: "#090c10",
+      brandText: "#93c5fd",
+      accent: "#1d2433",
+      accentForeground: "#dbeafe",
+      border: "rgba(242, 241, 236, 0.11)",
+      glassTint: "24 24 22",
+      glassBorder: "rgba(242, 241, 236, 0.12)",
+    },
+    light: {
+      background: "#f6f5f0",
+      foreground: "#141413",
+      card: "#ffffff",
+      surfaceElevated: "#eeede6",
+      secondary: "#eeede6",
+      secondaryForeground: "#222220",
+      muted: "#f0efe9",
+      mutedForeground: "#585752",
+      primary: "#141413",
+      primaryHover: "#2a2a28",
+      primaryForeground: "#ffffff",
+      brandText: "#1d4ed8",
+      accent: "#e8eefc",
+      accentForeground: "#1e3a8a",
+      border: "rgba(20, 20, 19, 0.11)",
+      glassTint: "255 255 253",
+      glassBorder: "rgba(20, 20, 19, 0.11)",
+    },
+  },
   {
     id: "obsidiana-cian",
     name: "Obsidiana y Cian",
@@ -604,5 +649,5 @@ export function getInlineInitScript(): string {
     };
   }
 
-  return `(function(){try{var t=localStorage.getItem("adrev_theme");var m=t==="light"||t==="dark"?t:"dark";var r=document.documentElement;if(m==="dark")r.classList.add("dark");else r.classList.remove("dark");var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.setAttribute("content",m);var p=localStorage.getItem("adrev_palette")||"${DEFAULT_PALETTE_ID}";var map=${JSON.stringify(presetBootMap)};var entry=map[p];if(entry){r.style.setProperty("--background",m==="dark"?entry.darkBg:entry.lightBg);r.style.setProperty("--foreground",m==="dark"?entry.darkFg:entry.lightFg);}}catch(e){}})();`;
+  return `(function(){try{var t=localStorage.getItem("adrev_theme_v2");var m=t==="dark"||t==="light"?t:"light";var r=document.documentElement;if(m==="dark")r.classList.add("dark");else r.classList.remove("dark");var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.setAttribute("content",m);var p=localStorage.getItem("adrev_palette_v2")||"${DEFAULT_PALETTE_ID}";var map=${JSON.stringify(presetBootMap)};var entry=map[p];if(entry){r.style.setProperty("--background",m==="dark"?entry.darkBg:entry.lightBg);r.style.setProperty("--foreground",m==="dark"?entry.darkFg:entry.lightFg);}}catch(e){}})();`;
 }

@@ -10,7 +10,7 @@ export function Footer() {
   )}`;
 
   return (
-    <footer className="border-t border-border bg-card/60 backdrop-blur-md pt-14 pb-24 lg:pb-14 px-4 sm:px-6 mt-24">
+    <footer className="border-t border-border bg-card pt-14 pb-24 lg:pb-14 px-4 sm:px-6 mt-24">
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-border">
         {/* Identidad */}
         <div className="space-y-3">
@@ -131,7 +131,7 @@ export function Footer() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-40 auto-contrast-accent min-h-11 px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+        className="fixed bottom-5 right-5 z-40 auto-contrast-accent min-h-11 px-4 py-2.5 rounded-full shadow-sm flex items-center gap-2 transition-opacity hover:opacity-90"
         aria-label="Contactar a ADREV por WhatsApp"
       >
         <MessageCircle className="w-4 h-4" strokeWidth={1.75} />

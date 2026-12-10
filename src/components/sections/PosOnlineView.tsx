@@ -1,43 +1,35 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  Check,
-  KeyRound,
-  Lock,
-  MessageCircle,
-  MonitorSmartphone,
-  ShieldCheck,
-  Store,
-} from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ProductMediaShowcase } from "@/components/shared/ProductMediaShowcase";
 import { brandConfig } from "@/config/brandConfig";
+import { ADREV_ON_MEDIA } from "@/config/showcaseMedia";
 import { useApp } from "@/context/AppContext";
-import { AdrevOnPreview } from "@/components/previews/AdrevOnPreview";
 
-const PILLARS = [
+const ARCHITECTURE_ITEMS = [
   {
-    icon: ShieldCheck,
-    title: "Aislamiento por comercio",
+    index: "01",
+    title: "Datos aislados por empresa",
     description:
-      "Cada negocio opera en su entorno separado a nivel de base de datos, sin cruce de información.",
+      "Cada comercio trabaja en su propio entorno separado en la base de datos. Nadie puede ver ni cruzar información de otro local.",
   },
   {
-    icon: MonitorSmartphone,
-    title: "Pantallas simultáneas controladas",
+    index: "02",
+    title: "Pantallas simultáneas bajo control",
     description:
-      "Cupo claro según el plan elegido, con verificación activa y cierre remoto de dispositivos.",
+      "El cupo de dispositivos activos se controla según tu plan y podés cerrar sesiones remotamente desde el panel.",
   },
   {
-    icon: KeyRound,
-    title: "Cambio de cajero por PIN",
+    index: "03",
+    title: "Cambio de cajero por PIN de 4 dígitos",
     description:
-      "Rotá empleados en el mismo mostrador con PIN de 4 dígitos y trazabilidad exacta por ticket.",
+      "Dos o más empleados pueden turnarse en la misma computadora en segundos dejando registrado quién cobró cada ticket.",
   },
   {
-    icon: Lock,
-    title: "Roles y arqueo ciego",
+    index: "04",
+    title: "Roles separados y arqueo ciego",
     description:
-      "Solo el dueño ve costos y márgenes. Al cerrar turno, el cajero declara sin ver el esperado.",
+      "Los empleados venden y consultan stock sin ver costos de compra ni márgenes. Al cerrar turno, declaran efectivo sin ver el total esperado.",
   },
 ];
 
@@ -46,21 +38,20 @@ export function PosOnlineView() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
-      {/* 1. ENCABEZADO ADREV-ON */}
+      {/* 1. ENCABEZADO EDITORIAL */}
       <section className="max-w-3xl space-y-5 animate-hero-enter">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/75 px-3.5 py-1.5 text-xs font-semibold text-brand-text">
-          <Store className="w-3.5 h-3.5" strokeWidth={1.5} />
-          <span>ADREV-ON · POS Web y Backoffice Multi-Sucursal</span>
+        <p className="font-mono text-xs font-medium text-brand-text">
+          ADREV-ON · POS Web y Backoffice
         </p>
 
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08] text-foreground">
-          ADREV-ON: ventas, caja e inventario online en tiempo real
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tighter leading-[1.06] text-foreground">
+          ADREV-ON: mostrador, stock y caja online desde cualquier navegador
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
           Entrás desde Chrome o Safari en tu computadora, tablet o teléfono sin
-          instalar programas. Controlá mostradores, sucursales y cierres de
-          caja desde una sola cuenta.
+          instalar nada. Seguís la caja del local en vivo, controlás varias
+          sucursales y manejás permisos claros por empleado.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -78,41 +69,41 @@ export function PosOnlineView() {
             href={brandConfig.adrevOn.plansUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-12 glass-surface hover:bg-surface-elevated px-6 py-3 rounded-full text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors"
+            className="min-h-12 bg-card hover:bg-surface-elevated border border-border px-6 py-3 rounded-full text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors"
           >
-            <span>Ver calculadora en /planes</span>
+            <span>Simular planes en /planes</span>
             <ArrowUpRight className="w-4 h-4 text-brand-text" strokeWidth={1.5} />
           </a>
         </div>
       </section>
 
-      {/* 2. PREVIEW INTERACTIVO DE MÓDULOS */}
+      {/* 2. CAPTURAS REALES DEL SISTEMA */}
       <section className="space-y-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold text-brand-text">
-            Explorá el sistema
+          <p className="font-mono text-xs font-medium text-brand-text">
+            Capturas reales
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-            Cuatro módulos integrados sin planillas paralelas
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            Recorré las pantallas del sistema en producción
           </h2>
         </div>
 
-        <AdrevOnPreview />
+        <ProductMediaShowcase items={ADREV_ON_MEDIA} />
       </section>
 
       {/* 3. PLANES SINCRONIZADOS CON ADREV-ON */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-brand-text">
-              Planes de ADREV-ON
+            <p className="font-mono text-xs font-medium text-brand-text">
+              Planes y precios
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              Pagás por las pantallas simultáneas que usás
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              Pagás según las pantallas simultáneas que usás
             </h2>
             <p className="text-sm text-muted-foreground">
-              Podés sumar pantallas, dueños, encargados o cajeros adicionales en
-              el simulador de ADREV-ON.
+              En la calculadora de ADREV-ON podés sumar pantallas, dueños,
+              encargados o cajeros adicionales.
             </p>
           </div>
 
@@ -127,7 +118,7 @@ export function PosOnlineView() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="border-y border-border divide-y divide-border bg-card rounded-2xl border-x overflow-hidden">
           {brandConfig.adrevOn.plans.map((plan) => {
             const waMsg = `Hola Agustín, quiero consultar por el ${plan.name} de ADREV-ON (${formatPrice(
               plan.priceARS,
@@ -140,73 +131,60 @@ export function PosOnlineView() {
             return (
               <article
                 key={plan.code}
-                className={`glass-surface rounded-[22px] p-6 flex flex-col justify-between gap-6 ${
-                  plan.highlighted ? "border-primary/60" : ""
-                }`}
+                className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
+                <div className="lg:col-span-4 space-y-1.5">
+                  <div className="flex items-center gap-2.5">
                     <h3 className="text-lg font-bold text-foreground">
                       {plan.name}
                     </h3>
                     {plan.highlighted ? (
                       <span className="rounded-full bg-brand-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-text">
-                        Más elegido
+                        Recomendado
                       </span>
                     ) : null}
                   </div>
-
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     {plan.tagline}
                   </p>
-
-                  <div className="rounded-xl border border-border bg-background/55 p-4">
-                    <span className="font-mono text-2xl font-bold tabular-nums text-brand-text">
-                      {formatPrice(plan.priceARS, plan.priceUSD)}
-                    </span>
-                    <span className="text-xs text-muted-foreground"> / mes</span>
-                    <p className="font-mono text-xs text-foreground mt-1.5">
-                      {plan.screensLabel}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-2 text-xs text-foreground">
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
-                      <span>
-                        {plan.includedOwners} dueño, {plan.includedManagers}{" "}
-                        encargado(s), {plan.includedEmployees} cajeros incluidos
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
-                      <span>Cambio por PIN y arqueo ciego de caja</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
-                      <span>Acceso inmediato desde navegador</span>
-                    </li>
-                  </ul>
                 </div>
 
-                <div className="space-y-2 pt-4 border-t border-border">
+                <div className="lg:col-span-3 space-y-1 text-xs text-foreground">
+                  <p className="font-mono font-semibold text-brand-text">
+                    {plan.screensLabel}
+                  </p>
+                  <p className="text-muted-foreground">
+                    {plan.includedOwners} dueño, {plan.includedManagers}{" "}
+                    encargado(s), {plan.includedEmployees} cajeros incluidos
+                  </p>
+                </div>
+
+                <div className="lg:col-span-2 lg:text-right">
+                  <span className="font-mono text-xl font-bold tabular-nums text-foreground">
+                    {formatPrice(plan.priceARS, plan.priceUSD)}
+                  </span>
+                  <span className="text-xs text-muted-foreground"> / mes</span>
+                </div>
+
+                <div className="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
                   <a
                     href={`${brandConfig.adrevOn.plansUrl}?plan=${plan.code}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-11 w-full auto-contrast-accent rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
+                    className="min-h-11 auto-contrast-accent px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity"
                   >
-                    <span>Configurar en ADREV-ON</span>
+                    <span>Elegir en ADREV-ON</span>
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                   </a>
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-11 w-full rounded-full border border-border bg-card/70 hover:bg-surface-elevated text-xs font-medium text-foreground flex items-center justify-center gap-1.5 transition-colors"
+                    aria-label={`Consultar ${plan.name} por WhatsApp`}
+                    className="min-h-11 border border-border bg-background hover:bg-surface-elevated px-3.5 py-2 rounded-full text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-brand-text" strokeWidth={1.5} />
-                    <span>Consultar por WhatsApp</span>
+                    <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </article>
@@ -215,37 +193,36 @@ export function PosOnlineView() {
         </div>
       </section>
 
-      {/* 4. PILARES DE ARQUITECTURA */}
-      <section className="space-y-6 pt-8 border-t border-border">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold text-brand-text">
+      {/* 4. ARQUITECTURA Y CONTROL OPERATIVO */}
+      <section className="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-4 space-y-2">
+          <p className="font-mono text-xs font-medium text-brand-text">
             Seguridad operativa
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-            Control real de tu caja y tus permisos
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            Pensado para cuidar la caja cuando no estás en el local
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PILLARS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article
-                key={item.title}
-                className="glass-surface rounded-[20px] p-5 space-y-3"
-              >
-                <div className="w-9 h-9 rounded-xl bg-brand-accent-soft text-brand-text flex items-center justify-center">
-                  <Icon className="w-4 h-4" strokeWidth={1.5} />
-                </div>
+        <div className="lg:col-span-8 border-t border-border divide-y divide-border">
+          {ARCHITECTURE_ITEMS.map((item) => (
+            <div
+              key={item.index}
+              className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+            >
+              <div className="sm:col-span-5 flex items-baseline gap-3">
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                  {item.index}
+                </span>
                 <h3 className="text-sm font-semibold text-foreground">
                   {item.title}
                 </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-              </article>
-            );
-          })}
+              </div>
+              <p className="sm:col-span-7 text-sm text-muted-foreground leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

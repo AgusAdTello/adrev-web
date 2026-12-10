@@ -17,9 +17,9 @@ import {
 } from "@/lib/theme/colorimetry";
 
 const STORAGE_KEYS = {
-  theme: "adrev_theme",
-  palette: "adrev_palette",
-  customAccent: "adrev_custom_accent",
+  theme: "adrev_theme_v2",
+  palette: "adrev_palette_v2",
+  customAccent: "adrev_custom_accent_v2",
   currency: "adrev_currency",
 } as const;
 
@@ -33,7 +33,7 @@ interface StoredPreferences {
 }
 
 const SERVER_SNAPSHOT: StoredPreferences = {
-  theme: "dark",
+  theme: "light",
   paletteId: DEFAULT_PALETTE_ID,
   customAccent: DEFAULT_CUSTOM_ACCENT,
   currency: "ARS",
@@ -58,7 +58,7 @@ function readPreferencesFromStorage(): StoredPreferences {
     const rawCustom = localStorage.getItem(STORAGE_KEYS.customAccent);
     const rawCurrency = localStorage.getItem(STORAGE_KEYS.currency);
 
-    const theme: ThemeMode = rawTheme === "light" ? "light" : "dark";
+    const theme: ThemeMode = rawTheme === "dark" ? "dark" : "light";
     const paletteId: PalettePresetId =
       rawPalette && VALID_PRESETS.has(rawPalette)
         ? (rawPalette as PalettePresetId)

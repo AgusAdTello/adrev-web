@@ -50,7 +50,7 @@ export function CookieBanner() {
     <aside
       role="dialog"
       aria-label="Aviso de cookies"
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-40 glass-surface rounded-[20px] p-4 space-y-3"
+      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-40 glass-floating rounded-2xl p-4 space-y-3"
     >
       <p className="text-xs text-muted-foreground leading-relaxed">
         Usamos almacenamiento local para recordar tu tema, paleta y moneda, y

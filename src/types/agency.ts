@@ -2,11 +2,12 @@ export type Currency = "ARS" | "USD";
 export type ThemeMode = "dark" | "light";
 
 export type PalettePresetId =
+  | "grafito-hueso"
+  | "monocromo"
   | "obsidiana-cian"
   | "grafito-ambar"
   | "noche-violeta"
   | "arena-coral"
-  | "monocromo"
   | "custom";
 
 export interface NavLinkItem {

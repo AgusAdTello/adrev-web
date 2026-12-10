@@ -62,7 +62,7 @@ export function PalettePicker() {
         id="palette-popover"
         popover="auto"
         aria-label="Selector de paleta y color de acento"
-        className="palette-popover glass-surface rounded-[22px] p-4 w-[304px] text-foreground shadow-2xl"
+        className="palette-popover glass-floating rounded-2xl p-4 w-[304px] text-foreground"
       >
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
           <div>
@@ -156,7 +156,7 @@ export function PalettePicker() {
             <input
               id="custom-brand-color"
               type="color"
-              value={isValidHexColor(customAccent) ? customAccent : "#38bdf8"}
+              value={isValidHexColor(customAccent) ? customAccent : "#1d4ed8"}
               onChange={(e) => {
                 setHexDraft(e.target.value);
                 setCustomAccent(e.target.value);
@@ -168,7 +168,7 @@ export function PalettePicker() {
               type="text"
               value={paletteId === "custom" ? hexDraft : customAccent}
               onChange={(e) => handleHexInput(e.target.value)}
-              placeholder="#38bdf8"
+              placeholder="#1d4ed8"
               maxLength={7}
               aria-label="Código hexadecimal del color de marca"
               className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { brandConfig } from "@/config/brandConfig";
 import { useApp } from "@/context/AppContext";
-import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
+import { PalettePicker } from "@/components/layout/PalettePicker";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -13,22 +14,25 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-3 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="pointer-events-auto mx-auto max-w-6xl glass-pill px-3 sm:px-4 h-14 sm:h-15 flex items-center justify-between gap-2">
         {/* Marca ADREV */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <span className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-xs tracking-tight shadow-xs">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 shrink-0 pl-1 rounded-full"
+        >
+          <span className="h-8 w-8 rounded-full auto-contrast-accent flex items-center justify-center font-bold text-xs tracking-tight">
             A
           </span>
-          <span className="font-extrabold text-lg tracking-tight text-foreground">
+          <span className="font-semibold text-base tracking-tight text-foreground">
             {brandConfig.brand.name}
           </span>
         </Link>
 
-        {/* Navegación Desktop (4 enlaces) */}
+        {/* Navegación Desktop */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden md:flex items-center gap-1 text-sm font-medium"
         >
           {brandConfig.navLinks.map((link) => {
             const isActive = pathname === link.href;
@@ -37,36 +41,35 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative py-1 transition-colors ${
+                className={`rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
                   isActive
-                    ? "text-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-brand-accent-soft text-brand-text font-semibold"
+                    : "text-muted-foreground hover:bg-surface-elevated/80 hover:text-foreground"
                 }`}
               >
                 {link.label}
-                {isActive && (
-                  <span className="absolute -bottom-[21px] left-0 right-0 h-[2px] bg-primary" />
-                )}
               </Link>
             );
           })}
         </nav>
 
         {/* Controles y CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <PalettePicker />
+
           {/* Selector ARS / USD */}
           <div
             role="group"
             aria-label="Seleccionar moneda"
-            className="hidden sm:flex items-center border border-border rounded-lg bg-secondary/70 p-0.5 text-xs font-semibold"
+            className="hidden sm:flex items-center border border-border rounded-full bg-card/70 p-0.5 text-xs font-semibold"
           >
             <button
               type="button"
               onClick={() => setCurrency("ARS")}
               aria-pressed={currency === "ARS"}
-              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+              className={`px-2.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                 currency === "ARS"
-                  ? "bg-primary text-primary-foreground"
+                  ? "auto-contrast-accent"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -76,9 +79,9 @@ export function Navbar() {
               type="button"
               onClick={() => setCurrency("USD")}
               aria-pressed={currency === "USD"}
-              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+              className={`px-2.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                 currency === "USD"
-                  ? "bg-primary text-primary-foreground"
+                  ? "auto-contrast-accent"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -93,22 +96,22 @@ export function Navbar() {
             aria-label={
               theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
             }
-            className="p-2 rounded-lg border border-border bg-card hover:bg-secondary transition-colors cursor-pointer text-foreground"
+            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-card/70 hover:bg-surface-elevated transition-colors cursor-pointer text-foreground"
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4" />
+              <Sun className="w-4 h-4" strokeWidth={1.5} />
             ) : (
-              <Moon className="w-4 h-4" />
+              <Moon className="w-4 h-4" strokeWidth={1.5} />
             )}
           </button>
 
           {/* Botón Cotizar */}
           <Link
             href="/cotizador-web"
-            className="hidden sm:inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 auto-contrast-accent font-semibold text-xs px-4 rounded-full transition-opacity hover:opacity-90"
           >
             <span>Cotizar</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
           </Link>
 
           {/* Botón Menú Móvil */}
@@ -116,21 +119,21 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label="Abrir o cerrar menú"
-            className="md:hidden p-2 rounded-lg border border-border bg-card text-foreground cursor-pointer"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/70 text-foreground cursor-pointer"
           >
             {mobileMenuOpen ? (
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.5} />
             ) : (
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4" strokeWidth={1.5} />
             )}
           </button>
         </div>
       </div>
 
       {/* Menú Móvil */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-background border-b border-border px-4 py-4 space-y-3">
+      {mobileMenuOpen ? (
+        <div className="pointer-events-auto md:hidden mx-auto max-w-6xl mt-2 glass-surface rounded-[22px] p-4 space-y-3">
           <nav aria-label="Navegación móvil" className="space-y-1">
             {brandConfig.navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -140,10 +143,10 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex min-h-11 items-center px-3.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-accent text-accent-foreground font-semibold"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      ? "bg-brand-accent-soft text-brand-text font-semibold"
+                      : "text-foreground hover:bg-surface-elevated"
                   }`}
                 >
                   {link.label}
@@ -153,13 +156,18 @@ export function Navbar() {
           </nav>
 
           <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
-            <div className="flex items-center border border-border rounded-lg bg-secondary/70 p-0.5 text-xs font-semibold">
+            <div
+              role="group"
+              aria-label="Seleccionar moneda en móvil"
+              className="flex items-center border border-border rounded-full bg-card/70 p-0.5 text-xs font-semibold"
+            >
               <button
                 type="button"
                 onClick={() => setCurrency("ARS")}
-                className={`px-3 py-1.5 rounded-md cursor-pointer ${
+                aria-pressed={currency === "ARS"}
+                className={`min-h-10 px-3.5 rounded-full cursor-pointer ${
                   currency === "ARS"
-                    ? "bg-primary text-primary-foreground"
+                    ? "auto-contrast-accent"
                     : "text-muted-foreground"
                 }`}
               >
@@ -168,9 +176,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setCurrency("USD")}
-                className={`px-3 py-1.5 rounded-md cursor-pointer ${
+                aria-pressed={currency === "USD"}
+                className={`min-h-10 px-3.5 rounded-full cursor-pointer ${
                   currency === "USD"
-                    ? "bg-primary text-primary-foreground"
+                    ? "auto-contrast-accent"
                     : "text-muted-foreground"
                 }`}
               >
@@ -181,13 +190,13 @@ export function Navbar() {
             <Link
               href="/cotizador-web"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors"
+              className="flex-1 min-h-11 inline-flex items-center justify-center auto-contrast-accent font-semibold text-xs px-4 rounded-full transition-opacity hover:opacity-90"
             >
-              Cotizar Proyecto
+              Cotizar web
             </Link>
           </div>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }

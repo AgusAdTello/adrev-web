@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { brandConfig } from "@/config/brandConfig";
 
 // Límite de peticiones en memoria por IP (5 envíos cada 15 minutos)
@@ -7,14 +8,52 @@ const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_MAX_ENTRIES = 1000;
 const MAX_IP_KEY_LENGTH = 64;
 const MAX_BODY_BYTES = 16_384;
+const MIN_FORM_FILL_MS = 2000;
+const MAX_CLOCK_SKEW_MS = 60_000;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
-const ALLOWED_SERVICES = new Set([
-  "Página Web / Catálogo",
-  "POS Escritorio (Sin internet)",
-  "POS Web (Online)",
-  "Otra consulta",
-]);
+const contactSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(2, "Ingresá tu nombre (entre 2 y 80 caracteres).")
+      .max(80, "Ingresá tu nombre (entre 2 y 80 caracteres)."),
+    email: z
+      .string()
+      .trim()
+      .max(120, "Ingresá un correo electrónico válido.")
+      .email("Ingresá un correo electrónico válido."),
+    service: z.enum(
+      [
+        "Página Web / Catálogo",
+        "ADREV-ON (POS Web Online)",
+        "POS Escritorio (Sin internet)",
+        "POS Web (Online)",
+        "Otra consulta",
+      ],
+      {
+        message: "Seleccioná una opción válida.",
+      }
+    ),
+    message: z
+      .string()
+      .trim()
+      .min(10, "Contanos un poco más sobre tu proyecto (mínimo 10 caracteres).")
+      .max(1500, "El mensaje no puede superar los 1500 caracteres."),
+    website: z.string().trim().max(200).optional().default(""),
+    startedAt: z.number().finite().optional().default(0),
+  })
+  .strict();
+
+function jsonNoStore(body: unknown, status: number): NextResponse {
+  return NextResponse.json(body, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  });
+}
 
 function getClientIp(req: NextRequest): string {
   const vercelIp = req.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim();
@@ -58,6 +97,51 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+function isAllowedOrigin(req: NextRequest): boolean {
+  const originHeader = req.headers.get("origin");
+  const refererHeader = req.headers.get("referer");
+  const candidate = originHeader || refererHeader;
+
+  if (!candidate) {
+    return process.env.NODE_ENV !== "production";
+  }
+
+  let parsedOrigin: string;
+  try {
+    parsedOrigin = new URL(candidate).origin;
+  } catch {
+    return false;
+  }
+
+  const allowedOrigins = new Set<string>([
+    new URL(brandConfig.brand.siteUrl).origin,
+  ]);
+
+  if (process.env.VERCEL_URL) {
+    allowedOrigins.add(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_BRANCH_URL) {
+    allowedOrigins.add(`https://${process.env.VERCEL_BRANCH_URL}`);
+  }
+
+  const host = req.headers.get("host")?.trim();
+  if (host) {
+    if (process.env.NODE_ENV !== "production") {
+      allowedOrigins.add(`http://${host}`);
+      allowedOrigins.add(`https://${host}`);
+    } else {
+      allowedOrigins.add(`https://${host}`);
+    }
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    allowedOrigins.add("http://localhost:3000");
+    allowedOrigins.add("http://127.0.0.1:3000");
+  }
+
+  return allowedOrigins.has(parsedOrigin);
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -69,14 +153,26 @@ function escapeHtml(text: string): string {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!isAllowedOrigin(req)) {
+      return jsonNoStore({ error: "Origen no autorizado." }, 403);
+    }
+
+    const contentType = req.headers.get("content-type")?.toLowerCase() ?? "";
+    if (!contentType.includes("application/json")) {
+      return jsonNoStore(
+        { error: "Formato de solicitud no compatible. Se esperaba JSON." },
+        415
+      );
+    }
+
     const ip = getClientIp(req);
     if (isRateLimited(ip)) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           error:
             "Demasiados intentos en poco tiempo. Esperá unos minutos o escribinos por WhatsApp.",
         },
-        { status: 429 }
+        429
       );
     }
 
@@ -84,84 +180,60 @@ export async function POST(req: NextRequest) {
     if (contentLengthHeader !== null) {
       const contentLength = Number(contentLengthHeader);
       if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-        return NextResponse.json(
+        return jsonNoStore(
           { error: "La solicitud excede el tamaño máximo permitido." },
-          { status: 413 }
+          413
         );
       }
     }
 
     const rawBody = await req.text().catch(() => null);
     if (rawBody === null) {
-      return NextResponse.json(
-        { error: "Los datos enviados no son válidos." },
-        { status: 400 }
-      );
+      return jsonNoStore({ error: "Los datos enviados no son válidos." }, 400);
     }
     if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: "La solicitud excede el tamaño máximo permitido." },
-        { status: 413 }
+        413
       );
     }
 
-    let body: Record<string, unknown> | null = null;
+    let rawJson: unknown = null;
     try {
-      const parsed: unknown = JSON.parse(rawBody);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        body = parsed as Record<string, unknown>;
-      }
+      rawJson = JSON.parse(rawBody);
     } catch {
-      body = null;
-    }
-    if (!body) {
-      return NextResponse.json(
-        { error: "Los datos enviados no son válidos." },
-        { status: 400 }
-      );
+      return jsonNoStore({ error: "Los datos enviados no son válidos." }, 400);
     }
 
-    const name = typeof body.name === "string" ? body.name.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
-    const service = typeof body.service === "string" ? body.service.trim() : "";
-    const message = typeof body.message === "string" ? body.message.trim() : "";
-    const website = typeof body.website === "string" ? body.website.trim() : "";
-    const startedAt = typeof body.startedAt === "number" ? body.startedAt : 0;
-
-    // 1. Trampa invisible contra bots (honeypot) y envío demasiado rápido (< 2s)
-    if (website.length > 0 || (startedAt > 0 && Date.now() - startedAt < 2000)) {
-      return NextResponse.json({ ok: true }, { status: 200 });
-    }
-
-    // 2. Validación estricta de campos
-    const fieldErrors: Record<string, string> = {};
-
-    if (name.length < 2 || name.length > 80) {
-      fieldErrors.name = "Ingresá tu nombre (entre 2 y 80 caracteres).";
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (email.length > 120 || !emailRegex.test(email)) {
-      fieldErrors.email = "Ingresá un correo electrónico válido.";
-    }
-
-    if (!ALLOWED_SERVICES.has(service)) {
-      fieldErrors.service = "Seleccioná una opción válida.";
-    }
-
-    if (message.length < 10 || message.length > 1500) {
-      fieldErrors.message =
-        "Contanos un poco más sobre tu proyecto (mínimo 10 caracteres).";
-    }
-
-    if (Object.keys(fieldErrors).length > 0) {
-      return NextResponse.json(
+    const parsed = contactSchema.safeParse(rawJson);
+    if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0];
+        if (typeof key === "string" && !fieldErrors[key]) {
+          fieldErrors[key] = issue.message;
+        }
+      }
+      return jsonNoStore(
         { error: "Revisá los campos marcados.", fieldErrors },
-        { status: 400 }
+        400
       );
     }
 
-    // 3. Envío de correo mediante Resend (clave solo en servidor)
+    const { name, email, service, message, website, startedAt } = parsed.data;
+    const now = Date.now();
+
+    // Trampa invisible contra bots (honeypot), falta de marca temporal o envío demasiado rápido
+    if (
+      website.length > 0 ||
+      startedAt <= 0 ||
+      now - startedAt < MIN_FORM_FILL_MS ||
+      startedAt > now + MAX_CLOCK_SKEW_MS
+    ) {
+      return jsonNoStore({ ok: true }, 200);
+    }
+
+    // Envío de correo mediante Resend (clave solo en servidor)
     const apiKey = process.env.RESEND_API_KEY;
     const toEmail = process.env.CONTACT_TO_EMAIL || brandConfig.brand.email;
     const fromEmail =
@@ -169,24 +241,24 @@ export async function POST(req: NextRequest) {
 
     if (!apiKey) {
       console.error("[contact] Falta configurar RESEND_API_KEY en el servidor.");
-      return NextResponse.json(
+      return jsonNoStore(
         {
           error:
             "El servicio de correo no está disponible en este momento. Por favor, escribinos por WhatsApp.",
         },
-        { status: 503 }
+        503
       );
     }
 
     const htmlBody = `
-      <div style="font-family: sans-serif; color: #111815; line-height: 1.6;">
-        <h2 style="color: #006239; margin-bottom: 12px;">Nueva consulta desde ADREV</h2>
-        <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Correo:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Interés:</strong> ${escapeHtml(service)}</p>
-        <hr style="border: 0; border-top: 1px solid #dce5e0; margin: 16px 0;" />
-        <p><strong>Mensaje:</strong></p>
-        <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; line-height: 1.6; max-width: 600px;">
+        <h2 style="color: #0284c7; margin: 0 0 16px; font-size: 18px;">Nueva consulta desde ADREV</h2>
+        <p style="margin: 4px 0;"><strong>Nombre:</strong> ${escapeHtml(name)}</p>
+        <p style="margin: 4px 0;"><strong>Correo:</strong> ${escapeHtml(email)}</p>
+        <p style="margin: 4px 0;"><strong>Interés:</strong> ${escapeHtml(service)}</p>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
+        <p style="margin: 0 0 6px;"><strong>Mensaje:</strong></p>
+        <p style="white-space: pre-wrap; margin: 0; color: #334155;">${escapeHtml(message)}</p>
       </div>
     `;
 
@@ -210,21 +282,20 @@ export async function POST(req: NextRequest) {
 
     if (!resendRes.ok) {
       console.error("[contact] Error del proveedor de correo:", resendRes.status);
-      return NextResponse.json(
+      return jsonNoStore(
         {
           error:
             "No pudimos enviar tu consulta en este momento. Intentá nuevamente o escribinos por WhatsApp.",
         },
-        { status: 502 }
+        502
       );
     }
 
-    return NextResponse.json({ ok: true }, { status: 200 });
+    return jsonNoStore({ ok: true }, 200);
   } catch {
-    // Nunca exponer detalles internos al navegador
-    return NextResponse.json(
+    return jsonNoStore(
       { error: "Ocurrió un error inesperado. Intentá de nuevo más tarde." },
-      { status: 500 }
+      500
     );
   }
 }

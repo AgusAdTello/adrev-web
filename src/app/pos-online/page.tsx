@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PosOnlineView } from "@/components/sections/PosOnlineView";
 
 export const metadata: Metadata = {
-  title: "Sistema de Gestión POS Web (100% Online)",
+  title: "ADREV-ON | Sistema de Gestión POS Web Multi-Sucursal",
   description:
-    "Sistema de ventas, caja y stock 100% online para usar desde el navegador en celular, tablet o PC sin instalar nada.",
+    "ADREV-ON: punto de venta 100% online para cobrar desde el navegador, controlar stock por sucursal, turnos con arqueo ciego y cambio de cajero por PIN.",
   alternates: {
     canonical: "/pos-online",
   },

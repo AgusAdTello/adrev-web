@@ -1,6 +1,14 @@
 export type Currency = "ARS" | "USD";
 export type ThemeMode = "dark" | "light";
 
+export type PalettePresetId =
+  | "obsidiana-cian"
+  | "grafito-ambar"
+  | "noche-violeta"
+  | "arena-coral"
+  | "monocromo"
+  | "custom";
+
 export interface NavLinkItem {
   href: string;
   label: string;
@@ -16,6 +24,7 @@ export interface WebPlan {
   deliveryTime: string;
   idealFor: string;
   popular?: boolean;
+  includedAddons?: string[];
   features: string[];
   paymentPlan: string;
 }
@@ -39,4 +48,18 @@ export interface PosPlan {
   description: string;
   highlighted?: boolean;
   features: string[];
+}
+
+export interface AdrevOnPlan {
+  code: "inicial" | "profesional" | "corporativo";
+  name: string;
+  tagline: string;
+  baseScreens: number;
+  screensLabel: string;
+  priceARS: number;
+  priceUSD: number;
+  includedOwners: number;
+  includedManagers: number;
+  includedEmployees: number;
+  highlighted?: boolean;
 }

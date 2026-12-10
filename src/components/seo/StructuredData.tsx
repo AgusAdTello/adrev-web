@@ -25,28 +25,32 @@ export function StructuredData() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Diseño de Páginas Web y Catálogos Online",
+            name: "Diseño de Páginas Web y Catálogos Mayoristas",
             url: `${brandConfig.brand.siteUrl}/desarrollo-web`,
           },
         },
         {
           "@type": "Offer",
+          price: "24000",
+          priceCurrency: "ARS",
+          itemOffered: {
+            "@type": "SoftwareApplication",
+            name: "ADREV-ON (POS Web y Backoffice Multi-Sucursal)",
+            operatingSystem: "Web",
+            applicationCategory: "BusinessApplication",
+            url: brandConfig.adrevOn.url,
+          },
+        },
+        {
+          "@type": "Offer",
+          price: "30000",
+          priceCurrency: "ARS",
           itemOffered: {
             "@type": "SoftwareApplication",
             name: "ADREV POS Escritorio",
             operatingSystem: "Windows",
             applicationCategory: "BusinessApplication",
             url: `${brandConfig.brand.siteUrl}/pos-escritorio`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "SoftwareApplication",
-            name: "ADREV POS Web",
-            operatingSystem: "Web",
-            applicationCategory: "BusinessApplication",
-            url: `${brandConfig.brand.siteUrl}/pos-online`,
           },
         },
       ],
@@ -56,7 +60,9 @@ export function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

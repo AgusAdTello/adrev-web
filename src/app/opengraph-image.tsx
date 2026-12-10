@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "ADREV — Diseño de Páginas Web y Sistemas de Gestión POS (Offline y Online)";
+  "ADREV — Páginas Web, Catálogos Mayoristas y Sistemas POS (ADREV-ON y Escritorio)";
 export const size = {
   width: 1200,
   height: 630,
@@ -19,10 +19,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#090b0a",
-          color: "#f2f5f3",
+          background: "#090c10",
+          color: "#f0f4f8",
           fontFamily: "sans-serif",
-          borderTop: "12px solid #006239",
+          borderTop: "10px solid #38bdf8",
         }}
       >
         {/* Cabecera */}
@@ -31,19 +31,19 @@ export default function OpenGraphImage() {
             style={{
               width: 52,
               height: 52,
-              borderRadius: 14,
-              background: "#006239",
-              color: "#ffffff",
+              borderRadius: 26,
+              background: "#38bdf8",
+              color: "#090c10",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 800,
+              fontSize: 28,
+              fontWeight: 700,
             }}
           >
             A
           </div>
-          <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>
+          <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: -0.5 }}>
             ADREV
           </span>
         </div>
@@ -52,17 +52,17 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 60,
-              fontWeight: 800,
-              lineHeight: 1.1,
+              fontSize: 56,
+              fontWeight: 700,
+              lineHeight: 1.08,
               letterSpacing: -1.5,
               maxWidth: 980,
             }}
           >
-            Páginas Web y Sistemas de Gestión para tu negocio
+            Páginas Web y Sistemas POS para comercios y distribuidoras
           </div>
-          <div style={{ fontSize: 26, color: "#9aa8a1", maxWidth: 920 }}>
-            Catálogos online, POS Escritorio sin internet y POS Web en la nube.
+          <div style={{ fontSize: 26, color: "#94a3b8", maxWidth: 920 }}>
+            Catálogos online, ADREV-ON multi-sucursal y POS Escritorio sin internet.
           </div>
         </div>
 
@@ -72,15 +72,15 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #232d28",
+            borderTop: "1px solid rgba(226, 238, 250, 0.14)",
             paddingTop: 24,
             fontSize: 22,
-            color: "#20b476",
+            color: "#7dd3fc",
             fontWeight: 600,
           }}
         >
-          <span>adrev.vercel.app</span>
-          <span style={{ color: "#9aa8a1", fontWeight: 500 }}>
+          <span>adrev.vercel.app · adrev-on.vercel.app</span>
+          <span style={{ color: "#94a3b8", fontWeight: 500 }}>
             Buenos Aires, Argentina
           </span>
         </div>

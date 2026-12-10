@@ -1,14 +1,15 @@
 # ADREV — Diseño de Páginas Web y Sistemas de Gestión POS
 
-> ADREV desarrolla páginas web a medida, catálogos online con pedido a WhatsApp y sistemas de gestión de ventas (POS instalable sin internet para Windows y POS 100% online en el navegador) para comercios, PyMEs y distribuidoras en Argentina.
+> ADREV desarrolla páginas web a medida, catálogos mayoristas con pedido a WhatsApp y sistemas de gestión comercial: ADREV-ON (POS web multi-sucursal en la nube) y POS Escritorio (programa instalable para Windows sin internet).
 
-## Servicios principales
+## Productos y servicios
 
-- [Inicio](https://adrev.vercel.app/): Resumen de soluciones web y sistemas de punto de venta.
-- [Diseño de Páginas Web y Catálogos](https://adrev.vercel.app/desarrollo-web): Páginas de presentación, tiendas/catálogos con pedido a WhatsApp y catálogos mayoristas con doble lista de precios y actualización desde Excel.
-- [Sistema de Gestión POS Escritorio](https://adrev.vercel.app/pos-escritorio): Programa instalable para Windows que funciona 100% sin internet, con ventas por unidad y por kilo, alertas de stock, roles de usuarios y tickets PDF.
-- [Sistema de Gestión POS Web](https://adrev.vercel.app/pos-online): Sistema de ventas, caja y stock 100% online accesible desde celular, tablet o PC, con múltiples cajas, aumentos masivos por rubro y libreta digital de fiados.
-- [Cotizador Web Interactivo](https://adrev.vercel.app/cotizador-web): Calculadora transparente para estimar el presupuesto de una página web o catálogo según módulos.
+- [Inicio](https://adrev.vercel.app/): Resumen de soluciones web, demo interactiva del ecosistema y contacto directo.
+- [ADREV-ON — Sistema POS Web](https://adrev-on.vercel.app/): Plataforma SaaS multi-sucursal con mostrador web, inventario RBAC, arqueo ciego de caja, cambio rápido por PIN y simulador de planes en https://adrev-on.vercel.app/planes.
+- [ADREV-ON en ADREV Web](https://adrev.vercel.app/pos-online): Detalle comercial, módulos interactivos y comparativa de planes en ARS y USD.
+- [Diseño de Páginas Web y Catálogos](https://adrev.vercel.app/desarrollo-web): Sitios de presentación, catálogos con pedido a WhatsApp y listas mayoristas actualizables desde Excel.
+- [Sistema de Gestión POS Escritorio](https://adrev.vercel.app/pos-escritorio): Programa instalable para Windows que funciona 100% sin internet, con artículos por unidad o por kilo y tickets PDF.
+- [Cotizador Web Interactivo](https://adrev.vercel.app/cotizador-web): Calculadora de presupuesto para sitios web y módulos opcionales sin doble cobro.
 
 ## Contacto y ubicación
 

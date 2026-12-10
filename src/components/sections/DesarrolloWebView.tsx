@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { brandConfig } from "@/config/brandConfig";
-import { useApp } from "@/context/AppContext";
-import { ScreenshotFrame } from "@/components/shared/ScreenshotFrame";
 import {
-  CheckCircle2,
   ArrowRight,
+  Calculator,
+  Check,
   Clock,
   CreditCard,
-  ShieldCheck,
-  Calculator,
   ExternalLink,
   Globe,
+  ShieldCheck,
 } from "lucide-react";
+import { brandConfig } from "@/config/brandConfig";
+import { useApp } from "@/context/AppContext";
+import { CatalogPreview } from "@/components/previews/CatalogPreview";
 
 export function DesarrolloWebView() {
   const { formatPrice } = useApp();
@@ -21,43 +21,41 @@ export function DesarrolloWebView() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
       {/* 1. ENCABEZADO */}
-      <section className="max-w-3xl space-y-4">
-        <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-text">
-          <Globe className="w-4 h-4" />
-          <span>Desarrollo Web y Catálogos</span>
+      <section className="max-w-3xl space-y-5 animate-hero-enter">
+        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/75 px-3.5 py-1.5 text-xs font-semibold text-brand-text">
+          <Globe className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Desarrollo web y catálogos</span>
         </p>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
-          Páginas web diseñadas para mostrar tus productos y generar consultas
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08] text-foreground">
+          Páginas web diseñadas para mostrar tus productos y recibir pedidos
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          Desde una página de presentación profesional hasta catálogos
-          mayoristas con cientos de artículos y actualización rápida desde
-          Excel. Todo hecho a medida, rápido en celulares y sin comisiones por
-          venta.
+          Desde un sitio de presentación hasta catálogos mayoristas con cientos
+          de artículos actualizables desde Excel. Todo rápido en celulares y sin
+          comisiones por venta.
         </p>
 
-        <div className="pt-2">
+        <div className="pt-1">
           <Link
             href="/cotizador-web"
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+            className="min-h-12 inline-flex items-center gap-2 auto-contrast-accent font-semibold text-sm px-6 py-3 rounded-full transition-opacity hover:opacity-90"
           >
-            <Calculator className="w-4 h-4" />
+            <Calculator className="w-4 h-4" strokeWidth={1.75} />
             <span>Armar presupuesto a medida</span>
           </Link>
         </div>
       </section>
 
-      {/* 2. PLANES DE DESARROLLO WEB */}
+      {/* 2. PLANES WEB */}
       <section className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
             Tipos de páginas web y valores de referencia
           </h2>
           <p className="text-sm text-muted-foreground">
-            Elegí la escala que mejor encaje con tu negocio. Los precios se
-            muestran en la moneda seleccionada arriba (ARS o USD).
+            Los valores se muestran según la moneda elegida arriba (ARS o USD).
           </p>
         </div>
 
@@ -74,66 +72,73 @@ export function DesarrolloWebView() {
             return (
               <article
                 key={plan.id}
-                className={`bg-card rounded-2xl p-7 border flex flex-col justify-between relative shadow-xs ${
-                  plan.popular
-                    ? "border-2 border-primary"
-                    : "border-border hover:border-primary/50"
-                } transition-colors`}
+                className={`glass-surface rounded-[22px] p-6 sm:p-7 flex flex-col justify-between relative ${
+                  plan.popular ? "border-primary/60" : ""
+                }`}
               >
-                {plan.popular && (
-                  <span className="absolute -top-3 right-6 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-0.5 rounded-full">
-                    Más elegido por distribuidoras
-                  </span>
-                )}
-
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-brand-text">
+                    <span className="font-semibold text-brand-text">
                       {plan.tier}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-muted-foreground font-medium">
-                      <Clock className="w-3.5 h-3.5 text-brand-text" />
-                      {plan.deliveryTime}
+                    <span className="inline-flex items-center gap-1.5 font-mono text-muted-foreground">
+                      <Clock className="w-3.5 h-3.5 text-brand-text" strokeWidth={1.5} />
+                      <span>{plan.deliveryTime}</span>
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-foreground">
-                      {plan.name}
-                    </h3>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xl font-bold text-foreground">
+                        {plan.name}
+                      </h3>
+                      {plan.popular ? (
+                        <span className="rounded-full bg-brand-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-text shrink-0">
+                          Más elegido
+                        </span>
+                      ) : null}
+                    </div>
                     <p className="text-sm text-muted-foreground mt-1">
                       {plan.tagline}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-secondary/70 border border-border flex items-baseline justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-background/55 border border-border flex items-baseline justify-between gap-3">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase text-muted-foreground block">
+                      <span className="text-xs text-muted-foreground block">
                         Inversión llave en mano
                       </span>
-                      <span className="text-2xl font-extrabold text-brand-text">
+                      <span className="font-mono text-2xl font-bold tabular-nums text-brand-text">
                         {formatPrice(plan.priceARS, plan.priceUSD)}
                       </span>
                     </div>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-card border border-border text-foreground">
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full border border-border bg-card text-foreground">
                       0% comisión
                     </span>
                   </div>
 
                   <p className="text-xs text-muted-foreground">
-                    <strong className="text-foreground">Ideal para:</strong>{" "}
+                    <strong className="font-semibold text-foreground">
+                      Ideal para:
+                    </strong>{" "}
                     {plan.idealFor}
                   </p>
 
-                  <ul className="space-y-2.5 text-sm text-foreground">
+                  <ul className="space-y-2 text-sm text-foreground">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-brand-text shrink-0 mt-0.5" />
+                        <Check
+                          className="w-4 h-4 text-brand-text shrink-0 mt-0.5"
+                          strokeWidth={1.75}
+                        />
                         <span>{feat}</span>
                       </li>
                     ))}
                     <li className="flex items-start gap-2.5 text-brand-text font-medium">
-                      <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+                      <ShieldCheck
+                        className="w-4 h-4 shrink-0 mt-0.5"
+                        strokeWidth={1.5}
+                      />
                       <span>3 rondas de ajustes estéticos incluidas</span>
                     </li>
                   </ul>
@@ -141,9 +146,14 @@ export function DesarrolloWebView() {
 
                 <div className="mt-8 pt-5 border-t border-border space-y-4">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <CreditCard className="w-4 h-4 text-brand-text shrink-0" />
+                    <CreditCard
+                      className="w-4 h-4 text-brand-text shrink-0"
+                      strokeWidth={1.5}
+                    />
                     <span>
-                      <strong className="text-foreground">Forma de pago:</strong>{" "}
+                      <strong className="font-semibold text-foreground">
+                        Forma de pago:
+                      </strong>{" "}
                       {plan.paymentPlan}
                     </span>
                   </div>
@@ -153,16 +163,16 @@ export function DesarrolloWebView() {
                       href={waLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                      className="min-h-11 auto-contrast-accent font-semibold text-xs py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
                     >
                       <span>Consultar este plan</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </a>
                     <Link
                       href="/cotizador-web"
-                      className="bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                      className="min-h-11 bg-card/80 hover:bg-surface-elevated text-foreground border border-border font-semibold text-xs py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 transition-colors"
                     >
-                      <Calculator className="w-3.5 h-3.5 text-brand-text" />
+                      <Calculator className="w-3.5 h-3.5 text-brand-text" strokeWidth={1.5} />
                       <span>Personalizar módulos</span>
                     </Link>
                   </div>
@@ -173,14 +183,14 @@ export function DesarrolloWebView() {
         </div>
       </section>
 
-      {/* 3. MARCO LISTO PARA CAPTURA REAL DE CATÁLOGO */}
+      {/* 3. DEMO REAL DE CATÁLOGO MAYORISTA */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
+            <p className="text-xs font-semibold text-brand-text">
               Proyecto en producción
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
               Catálogo mayorista con pedido a WhatsApp
             </h2>
           </div>
@@ -189,93 +199,67 @@ export function DesarrolloWebView() {
             href="https://fratellidistribuidora2.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
+            className="min-h-11 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
           >
             <span>Ver sitio real en vivo</span>
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
           </a>
         </div>
 
-        {/* Cuando tengas tu captura, guardala en public/images/catalogo-web.webp y agregá imageSrc="/images/catalogo-web.webp" */}
-        <ScreenshotFrame
-          title="Catálogo Web Mayorista"
-          windowLabel="fratellidistribuidora2.vercel.app"
-          imageAlt="Vista del catálogo mayorista online desarrollado por ADREV con buscador y pedido por WhatsApp"
-          caption="Ejemplo real en producción: más de 700 productos organizados por rubro, doble lista de precios y actualización directa desde Excel."
-          highlights={[
-            "Buscador instantáneo en más de 700 artículos desde el celular.",
-            "Doble precio automático por unidad y por bulto cerrado.",
-            "Soporte para productos pesables por kilo (fiambres y quesos).",
-            "Resumen del pedido armado y enviado directo al WhatsApp de ventas.",
-          ]}
-        />
+        <CatalogPreview />
       </section>
 
-      {/* 4. EXPERIENCIAS DE CLIENTES */}
+      {/* 4. CASOS REALES */}
       <section className="space-y-6 pt-8 border-t border-border">
         <div className="space-y-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
-            Casos reales
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+          <p className="text-xs font-semibold text-brand-text">Casos reales</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
             Negocios que pasaron del PDF al catálogo web
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article className="bg-card border border-border rounded-2xl p-6 space-y-4">
+          <article className="glass-surface rounded-[22px] p-6 space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
               <div>
-                <h3 className="font-bold text-base text-foreground">
+                <h3 className="font-semibold text-base text-foreground">
                   Distribuidora Fratelli
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   Distribuidora gastronómica · Buenos Aires
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent text-accent-foreground">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-brand-accent-soft text-brand-text">
                 En producción
               </span>
             </div>
 
             <p className="text-sm text-muted-foreground leading-relaxed">
-              &ldquo;Antes mandábamos una lista en PDF de decenas de hojas que
-              nadie podía leer cómodo desde el teléfono. Ahora los clientes
-              buscan lo que necesitan, arman el carrito y nos mandan el pedido
-              ordenado por WhatsApp.&rdquo;
-            </p>
-
-            <p className="text-xs font-semibold text-brand-text bg-secondary/60 px-3 py-2 rounded-lg">
-              Resultado: pedidos más claros y varias horas menos de atención
-              manual por día.
+              Reemplazaron una lista en PDF extensa que costaba leer en el
+              teléfono por un catálogo buscable. Los clientes arman el carrito y
+              mandan el pedido ordenado por WhatsApp.
             </p>
           </article>
 
-          <article className="bg-card border border-border rounded-2xl p-6 space-y-4">
+          <article className="glass-surface rounded-[22px] p-6 space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
               <div>
-                <h3 className="font-bold text-base text-foreground">
+                <h3 className="font-semibold text-base text-foreground">
                   Distribuidora San Cayetano
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   Limpieza y almacén mayorista · Zona Oeste
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent text-accent-foreground">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-brand-accent-soft text-brand-text">
                 Catálogo activo
               </span>
             </div>
 
             <p className="text-sm text-muted-foreground leading-relaxed">
-              &ldquo;Lo más práctico es actualizar los precios desde nuestra
-              planilla de Excel sin depender de nadie. En segundos la página
-              queda actualizada y el descuento por cantidad empuja a que compren
-              por bulto.&rdquo;
-            </p>
-
-            <p className="text-xs font-semibold text-brand-text bg-secondary/60 px-3 py-2 rounded-lg">
-              Resultado: actualización masiva de precios sin editar producto por
-              producto.
+              Actualizan cientos de precios subiendo su planilla Excel sin
+              editar artículo por artículo, y muestran la rebaja por bulto
+              cerrado directamente en cada producto.
             </p>
           </article>
         </div>

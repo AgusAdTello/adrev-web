@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Send, AlertCircle, Loader2 } from "lucide-react";
@@ -14,20 +14,24 @@ interface FieldErrors {
 
 const SERVICE_OPTIONS = [
   "Página Web / Catálogo",
+  "ADREV-ON (POS Web Online)",
   "POS Escritorio (Sin internet)",
-  "POS Web (Online)",
   "Otra consulta",
 ];
 
 export function ContactForm() {
   const router = useRouter();
-  const startedAtRef = useRef<number>(Date.now());
+  const startedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState(SERVICE_OPTIONS[0]);
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState(""); // Campo trampa invisible (honeypot)
+  const [website, setWebsite] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -46,7 +50,8 @@ export function ContactForm() {
     }
 
     if (message.trim().length < 10) {
-      errors.message = "Contanos brevemente qué necesitás (mínimo 10 caracteres).";
+      errors.message =
+        "Contanos brevemente qué necesitás (mínimo 10 caracteres).";
     }
 
     return errors;
@@ -71,7 +76,7 @@ export function ContactForm() {
           service,
           message,
           website,
-          startedAt: startedAtRef.current,
+          startedAt: startedAtRef.current || Date.now() - 3000,
         }),
       });
 
@@ -113,11 +118,10 @@ export function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Nombre */}
         <div className="space-y-1.5">
           <label
             htmlFor="contact-name"
-            className="text-xs font-semibold text-foreground block"
+            className="text-xs font-medium text-foreground block"
           >
             Nombre y apellido
           </label>
@@ -125,87 +129,89 @@ export function ContactForm() {
             id="contact-name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             maxLength={80}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
-              if (fieldErrors.name)
+              if (fieldErrors.name) {
                 setFieldErrors((prev) => ({ ...prev, name: undefined }));
+              }
             }}
-            placeholder="Ej. Martín Gómez"
+            placeholder="Martín Gómez"
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={fieldErrors.name ? "error-name" : undefined}
-            className={`w-full px-3.5 py-2.5 rounded-xl bg-background border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 ${
+            className={`h-11 w-full px-3.5 rounded-xl bg-background/70 border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring ${
               fieldErrors.name ? "border-destructive" : "border-border"
             }`}
           />
-          {fieldErrors.name && (
+          {fieldErrors.name ? (
             <p
               id="error-name"
               role="alert"
-              className="text-xs text-destructive flex items-center gap-1"
+              className="text-xs text-destructive flex items-center gap-1.5"
             >
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
               <span>{fieldErrors.name}</span>
             </p>
-          )}
+          ) : null}
         </div>
 
-        {/* Email */}
         <div className="space-y-1.5">
           <label
             htmlFor="contact-email"
-            className="text-xs font-semibold text-foreground block"
+            className="text-xs font-medium text-foreground block"
           >
-            Tu correo electrónico
+            Correo electrónico
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             maxLength={120}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
-              if (fieldErrors.email)
+              if (fieldErrors.email) {
                 setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }
             }}
-            placeholder="ejemplo@correo.com"
+            placeholder="nombre@empresa.com"
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "error-email" : undefined}
-            className={`w-full px-3.5 py-2.5 rounded-xl bg-background border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 ${
+            className={`h-11 w-full px-3.5 rounded-xl bg-background/70 border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring ${
               fieldErrors.email ? "border-destructive" : "border-border"
             }`}
           />
-          {fieldErrors.email && (
+          {fieldErrors.email ? (
             <p
               id="error-email"
               role="alert"
-              className="text-xs text-destructive flex items-center gap-1"
+              className="text-xs text-destructive flex items-center gap-1.5"
             >
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
               <span>{fieldErrors.email}</span>
             </p>
-          )}
+          ) : null}
         </div>
       </div>
 
-      {/* Qué necesita */}
       <div className="space-y-1.5">
         <label
           htmlFor="contact-service"
-          className="text-xs font-semibold text-foreground block"
+          className="text-xs font-medium text-foreground block"
         >
-          ¿Qué estás buscando?
+          Qué estás buscando
         </label>
         <select
           id="contact-service"
           name="service"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+          className="h-11 w-full px-3.5 rounded-xl bg-background/70 border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
         >
           {SERVICE_OPTIONS.map((option) => (
             <option key={option} value={option}>
@@ -215,13 +221,12 @@ export function ContactForm() {
         </select>
       </div>
 
-      {/* Mensaje */}
       <div className="space-y-1.5">
         <label
           htmlFor="contact-message"
-          className="text-xs font-semibold text-foreground block"
+          className="text-xs font-medium text-foreground block"
         >
-          Contame sobre tu negocio o proyecto
+          Detalle de tu negocio o proyecto
         </label>
         <textarea
           id="contact-message"
@@ -232,43 +237,46 @@ export function ContactForm() {
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);
-            if (fieldErrors.message)
+            if (fieldErrors.message) {
               setFieldErrors((prev) => ({ ...prev, message: undefined }));
+            }
           }}
-          placeholder="Ej. Tengo un almacén/distribuidora y quiero una página web con catálogo o un sistema para cobrar en mostrador..."
+          placeholder="Contanos si necesitás una web, un catálogo mayorista o un sistema para cobrar en mostrador."
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "error-message" : undefined}
-          className={`w-full px-3.5 py-2.5 rounded-xl bg-background border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 resize-y ${
+          className={`w-full p-3.5 rounded-xl bg-background/70 border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-y ${
             fieldErrors.message ? "border-destructive" : "border-border"
           }`}
         />
-        {fieldErrors.message && (
+        {fieldErrors.message ? (
           <p
             id="error-message"
             role="alert"
-            className="text-xs text-destructive flex items-center gap-1"
+            className="text-xs text-destructive flex items-center gap-1.5"
           >
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
             <span>{fieldErrors.message}</span>
           </p>
-        )}
+        ) : null}
       </div>
 
-      {/* Error general del servidor */}
-      {serverError && (
+      {serverError ? (
         <div
           role="alert"
           className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs font-medium flex items-start gap-2"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
           <span>{serverError}</span>
         </div>
-      )}
+      ) : null}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Al enviar aceptás nuestra{" "}
-          <Link href="/privacidad" className="underline hover:text-foreground">
+          <Link
+            href="/privacidad"
+            className="inline-flex min-h-8 items-center underline hover:text-foreground"
+          >
             Política de Privacidad
           </Link>
           .
@@ -277,16 +285,16 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-semibold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="min-h-11 auto-contrast-accent disabled:opacity-60 font-semibold text-sm px-6 py-2.5 rounded-full inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Enviando...</span>
+              <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />
+              <span>Enviando</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4" strokeWidth={1.75} />
               <span>Enviar consulta</span>
             </>
           )}

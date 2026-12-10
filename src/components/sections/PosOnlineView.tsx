@@ -1,187 +1,137 @@
 "use client";
 
-import { useState } from "react";
+import {
+  ArrowUpRight,
+  Check,
+  KeyRound,
+  Lock,
+  MessageCircle,
+  MonitorSmartphone,
+  ShieldCheck,
+  Store,
+} from "lucide-react";
 import { brandConfig } from "@/config/brandConfig";
 import { useApp } from "@/context/AppContext";
-import { ScreenshotFrame } from "@/components/shared/ScreenshotFrame";
-import {
-  Cloud,
-  Smartphone,
-  Users,
-  Percent,
-  BookOpen,
-  CheckCircle2,
-  ArrowRight,
-  MessageCircle,
-} from "lucide-react";
+import { AdrevOnPreview } from "@/components/previews/AdrevOnPreview";
+
+const PILLARS = [
+  {
+    icon: ShieldCheck,
+    title: "Aislamiento por comercio",
+    description:
+      "Cada negocio opera en su entorno separado a nivel de base de datos, sin cruce de información.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Pantallas simultáneas controladas",
+    description:
+      "Cupo claro según el plan elegido, con verificación activa y cierre remoto de dispositivos.",
+  },
+  {
+    icon: KeyRound,
+    title: "Cambio de cajero por PIN",
+    description:
+      "Rotá empleados en el mismo mostrador con PIN de 4 dígitos y trazabilidad exacta por ticket.",
+  },
+  {
+    icon: Lock,
+    title: "Roles y arqueo ciego",
+    description:
+      "Solo el dueño ve costos y márgenes. Al cerrar turno, el cajero declara sin ver el esperado.",
+  },
+];
 
 export function PosOnlineView() {
   const { formatPrice } = useApp();
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">(
-    "monthly"
-  );
-
-  const pillars = [
-    {
-      icon: Smartphone,
-      title: "Desde cualquier dispositivo",
-      description:
-        "Entrás por el navegador desde tu celular, tablet o computadora sin instalar programas pesados.",
-    },
-    {
-      icon: Users,
-      title: "Varios usuarios en simultáneo",
-      description:
-        "Tus empleados cobran en el local mientras vos mirás la caja y el stock actualizado en tiempo real.",
-    },
-    {
-      icon: Percent,
-      title: "Aumentos masivos por rubro",
-      description:
-        "Actualizá todos los precios de una categoría por porcentaje en segundos y sin errores manuales.",
-    },
-    {
-      icon: BookOpen,
-      title: "Libreta digital de fiados",
-      description:
-        "Llevá las cuentas corrientes de tus clientes ordenadas con historial de entregas y saldos al día.",
-    },
-  ];
-
-  const discount = billingCycle === "annual" ? 0.8 : 1;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
-      {/* 1. ENCABEZADO */}
-      <section className="max-w-3xl space-y-4">
-        <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-text">
-          <Cloud className="w-4 h-4" />
-          <span>Sistema de Gestión Online · En el Navegador</span>
+      {/* 1. ENCABEZADO ADREV-ON */}
+      <section className="max-w-3xl space-y-5 animate-hero-enter">
+        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/75 px-3.5 py-1.5 text-xs font-semibold text-brand-text">
+          <Store className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>ADREV-ON · POS Web y Backoffice Multi-Sucursal</span>
         </p>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
-          POS Web: controlá ventas, caja y stock desde tu celular sin instalar
-          nada
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08] text-foreground">
+          ADREV-ON: ventas, caja e inventario online en tiempo real
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          Un sistema de gestión comercial 100% online. Abrís el navegador en tu
-          mostrador o en tu teléfono y tenés tus precios, ventas, turnos y
-          cuentas corrientes sincronizados en la nube.
+          Entrás desde Chrome o Safari en tu computadora, tablet o teléfono sin
+          instalar programas. Controlá mostradores, sucursales y cierres de
+          caja desde una sola cuenta.
         </p>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={brandConfig.adrevOn.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-12 auto-contrast-accent px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+          >
+            <span>Abrir ADREV-ON</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+          </a>
+
+          <a
+            href={brandConfig.adrevOn.plansUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-12 glass-surface hover:bg-surface-elevated px-6 py-3 rounded-full text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors"
+          >
+            <span>Ver calculadora en /planes</span>
+            <ArrowUpRight className="w-4 h-4 text-brand-text" strokeWidth={1.5} />
+          </a>
+        </div>
       </section>
 
-      {/* 2. PILARES ONLINE */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {pillars.map((item) => {
-          const Icon = item.icon;
-          return (
-            <article
-              key={item.title}
-              className="bg-card border border-border rounded-2xl p-6 space-y-3"
-            >
-              <div className="w-10 h-10 rounded-xl bg-accent text-brand-text flex items-center justify-center">
-                <Icon className="w-5 h-5" />
-              </div>
-              <h2 className="text-base font-bold text-foreground">
-                {item.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                {item.description}
-              </p>
-            </article>
-          );
-        })}
-      </section>
-
-      {/* 3. MARCO LISTO PARA CAPTURAS REALES DEL POS WEB */}
+      {/* 2. PREVIEW INTERACTIVO DE MÓDULOS */}
       <section className="space-y-6">
-        <div className="space-y-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
-            Vista del sistema online
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold text-brand-text">
+            Explorá el sistema
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-            Simple de usar en mostrador y claro para controlar a distancia
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+            Cuatro módulos integrados sin planillas paralelas
           </h2>
-          <p className="text-sm text-muted-foreground">
-            Cuando terminemos la actualización en curso, vas a poder ver aquí
-            las capturas reales tanto de escritorio como de celular.
-          </p>
         </div>
 
-        {/* Cuando tengas tu captura, guardala en public/images/pos-web.webp y agregá imageSrc="/images/pos-web.webp" */}
-        <ScreenshotFrame
-          title="ADREV POS Web"
-          windowLabel="Aplicación Web · Acceso desde Chrome, Edge o Safari"
-          imageAlt="Panel de gestión de ventas online ADREV POS Web"
-          caption="Acceso seguro por HTTPS con respaldo automático diario y soporte para múltiples cajas."
-          highlights={[
-            "Panel rápido para registrar ventas en efectivo, QR, transferencia o tarjeta.",
-            "Cierre de caja por turno con diferencia automática.",
-            "Actualización de precios por porcentaje para todo un rubro en un clic.",
-            "Control de ventas del día desde el teléfono estés donde estés.",
-          ]}
-        />
+        <AdrevOnPreview />
       </section>
 
-      {/* 4. PLANES CON TOGGLE FUNCIONAL MENSUAL / ANUAL */}
+      {/* 3. PLANES SINCRONIZADOS CON ADREV-ON */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
-              Planes mensuales y anuales
+            <p className="text-xs font-semibold text-brand-text">
+              Planes de ADREV-ON
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-              Suscripciones flexibles sin permanencia
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+              Pagás por las pantallas simultáneas que usás
             </h2>
+            <p className="text-sm text-muted-foreground">
+              Podés sumar pantallas, dueños, encargados o cajeros adicionales en
+              el simulador de ADREV-ON.
+            </p>
           </div>
 
-          <div
-            role="group"
-            aria-label="Frecuencia de facturación"
-            className="inline-flex items-center p-1 rounded-xl bg-secondary border border-border self-start sm:self-auto"
+          <a
+            href={brandConfig.adrevOn.plansUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-11 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline self-start sm:self-auto"
           >
-            <button
-              type="button"
-              onClick={() => setBillingCycle("monthly")}
-              aria-pressed={billingCycle === "monthly"}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                billingCycle === "monthly"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Mensual
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle("annual")}
-              aria-pressed={billingCycle === "annual"}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                billingCycle === "annual"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <span>Anual</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-background/20 font-bold">
-                -20%
-              </span>
-            </button>
-          </div>
+            <span>Abrir calculadora completa</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {brandConfig.cloudPosPlans.map((plan) => {
-            const displayARS = Math.round(plan.priceARS * discount);
-            const displayUSD = Math.round(plan.priceUSD * discount);
-            const cycleLabel =
-              billingCycle === "annual"
-                ? "Plan Anual (-20% OFF)"
-                : "Suscripción Mensual";
-            const waMsg = `Hola Agustín, quiero consultar por el "${plan.name}" de ADREV POS Web en modalidad ${cycleLabel} (${formatPrice(
-              displayARS,
-              displayUSD
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {brandConfig.adrevOn.plans.map((plan) => {
+            const waMsg = `Hola Agustín, quiero consultar por el ${plan.name} de ADREV-ON (${formatPrice(
+              plan.priceARS,
+              plan.priceUSD
             )}/mes).`;
             const waUrl = `https://wa.me/${brandConfig.brand.whatsapp}?text=${encodeURIComponent(
               waMsg
@@ -189,70 +139,74 @@ export function PosOnlineView() {
 
             return (
               <article
-                key={plan.id}
-                className={`bg-card rounded-2xl p-7 border flex flex-col justify-between shadow-xs ${
-                  plan.highlighted
-                    ? "border-2 border-primary"
-                    : "border-border hover:border-primary/50"
-                } transition-colors`}
+                key={plan.code}
+                className={`glass-surface rounded-[22px] p-6 flex flex-col justify-between gap-6 ${
+                  plan.highlighted ? "border-primary/60" : ""
+                }`}
               >
                 <div className="space-y-4">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accent text-accent-foreground">
-                    {plan.badge}
-                  </span>
-
-                  <div>
-                    <h3 className="text-2xl font-bold text-foreground">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold text-foreground">
                       {plan.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {plan.description}
+                    {plan.highlighted ? (
+                      <span className="rounded-full bg-brand-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-text">
+                        Más elegido
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {plan.tagline}
+                  </p>
+
+                  <div className="rounded-xl border border-border bg-background/55 p-4">
+                    <span className="font-mono text-2xl font-bold tabular-nums text-brand-text">
+                      {formatPrice(plan.priceARS, plan.priceUSD)}
+                    </span>
+                    <span className="text-xs text-muted-foreground"> / mes</span>
+                    <p className="font-mono text-xs text-foreground mt-1.5">
+                      {plan.screensLabel}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-secondary/70 border border-border flex items-baseline justify-between gap-2">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase text-muted-foreground block">
-                        {billingCycle === "annual"
-                          ? "Equivalente mensual (bonificado)"
-                          : "Abono mensual"}
+                  <ul className="space-y-2 text-xs text-foreground">
+                    <li className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
+                      <span>
+                        {plan.includedOwners} dueño, {plan.includedManagers}{" "}
+                        encargado(s), {plan.includedEmployees} cajeros incluidos
                       </span>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-2xl sm:text-3xl font-extrabold text-brand-text">
-                          {formatPrice(displayARS, displayUSD)}
-                        </span>
-                        {billingCycle === "annual" && (
-                          <span className="text-xs line-through text-muted-foreground">
-                            {formatPrice(plan.priceARS, plan.priceUSD)}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <span className="text-xs font-semibold text-muted-foreground">
-                      {plan.billingType}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5 text-sm text-foreground">
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-brand-text shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
+                      <span>Cambio por PIN y arqueo ciego de caja</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-brand-text shrink-0" strokeWidth={1.75} />
+                      <span>Acceso inmediato desde navegador</span>
+                    </li>
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-border">
+                <div className="space-y-2 pt-4 border-t border-border">
+                  <a
+                    href={`${brandConfig.adrevOn.plansUrl}?plan=${plan.code}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-11 w-full auto-contrast-accent rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
+                  >
+                    <span>Configurar en ADREV-ON</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </a>
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                    className="min-h-11 w-full rounded-full border border-border bg-card/70 hover:bg-surface-elevated text-xs font-medium text-foreground flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Reservar acceso anticipado</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <MessageCircle className="w-3.5 h-3.5 text-brand-text" strokeWidth={1.5} />
+                    <span>Consultar por WhatsApp</span>
                   </a>
                 </div>
               </article>
@@ -261,57 +215,37 @@ export function PosOnlineView() {
         </div>
       </section>
 
-      {/* 5. CASOS DE USO */}
+      {/* 4. PILARES DE ARQUITECTURA */}
       <section className="space-y-6 pt-8 border-t border-border">
         <div className="space-y-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-text">
-            Casos de uso en la nube
+          <p className="text-xs font-semibold text-brand-text">
+            Seguridad operativa
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-            Controlá tu negocio aunque no estés en el local
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+            Control real de tu caja y tus permisos
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article className="bg-card border border-border rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-              <div>
-                <h3 className="font-bold text-base text-foreground">
-                  Polirrubro y Kiosco Central
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.title}
+                className="glass-surface rounded-[20px] p-5 space-y-3"
+              >
+                <div className="w-9 h-9 rounded-xl bg-brand-accent-soft text-brand-text flex items-center justify-center">
+                  <Icon className="w-4 h-4" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  {item.title}
                 </h3>
-                <p className="text-xs text-muted-foreground">
-                  Atención en 2 turnos con empleados · CABA
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {item.description}
                 </p>
-              </div>
-              <Smartphone className="w-4 h-4 text-brand-text shrink-0" />
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              &ldquo;No puedo estar todo el día en el mostrador. Abro el sistema
-              desde el teléfono y veo al instante cómo viene el turno mañana, el
-              turno tarde y el cierre de caja de cada empleado.&rdquo;
-            </p>
-          </article>
-
-          <article className="bg-card border border-border rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-              <div>
-                <h3 className="font-bold text-base text-foreground">
-                  Dietética Raíces Verdes
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  Venta por mayor y menor · Ramos Mejía
-                </p>
-              </div>
-              <BookOpen className="w-4 h-4 text-brand-text shrink-0" />
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              &ldquo;Dejamos atrás el cuaderno de hojas sueltas para los fiados.
-              Buscamos al cliente por nombre, registramos la compra o el pago y
-              el saldo queda exacto en segundos.&rdquo;
-            </p>
-          </article>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

@@ -7,40 +7,48 @@ import React, {
   useMemo,
   useSyncExternalStore,
 } from "react";
-import type { Currency, PalettePresetId, ThemeMode } from "@/types/agency";
+import type {
+  AccentPresetId,
+  Currency,
+  SurfaceDirection,
+  ThemeMode,
+} from "@/types/agency";
 import {
-  COLOR_PRESETS,
+  ACCENT_PRESETS,
+  computeArchitecturalCssVars,
+  DEFAULT_ACCENT_ID,
   DEFAULT_CUSTOM_ACCENT,
-  DEFAULT_PALETTE_ID,
-  computeThemeCssVars,
+  DEFAULT_SURFACE_DIRECTION,
   isValidHexColor,
+  SURFACE_DIRECTIONS,
 } from "@/lib/theme/colorimetry";
 
 const STORAGE_KEYS = {
-  theme: "adrev_theme_v2",
-  palette: "adrev_palette_v2",
-  customAccent: "adrev_custom_accent_v2",
+  direction: "adrev_v3_direction",
+  accent: "adrev_v3_accent",
+  customAccent: "adrev_v3_custom",
   currency: "adrev_currency",
 } as const;
 
 const PREFS_EVENT = "adrev-prefs-changed";
 
 interface StoredPreferences {
-  theme: ThemeMode;
-  paletteId: PalettePresetId;
+  direction: SurfaceDirection;
+  accentId: AccentPresetId;
   customAccent: string;
   currency: Currency;
 }
 
 const SERVER_SNAPSHOT: StoredPreferences = {
-  theme: "light",
-  paletteId: DEFAULT_PALETTE_ID,
+  direction: DEFAULT_SURFACE_DIRECTION,
+  accentId: DEFAULT_ACCENT_ID,
   customAccent: DEFAULT_CUSTOM_ACCENT,
   currency: "ARS",
 };
 
-const VALID_PRESETS = new Set<string>([
-  ...COLOR_PRESETS.map((p) => p.id),
+const VALID_DIRECTIONS = new Set<string>(SURFACE_DIRECTIONS.map((d) => d.id));
+const VALID_ACCENTS = new Set<string>([
+  ...ACCENT_PRESETS.map((a) => a.id),
   "custom",
 ]);
 
@@ -53,29 +61,32 @@ function readPreferencesFromStorage(): StoredPreferences {
   }
 
   try {
-    const rawTheme = localStorage.getItem(STORAGE_KEYS.theme);
-    const rawPalette = localStorage.getItem(STORAGE_KEYS.palette);
+    const rawDirection = localStorage.getItem(STORAGE_KEYS.direction);
+    const rawAccent = localStorage.getItem(STORAGE_KEYS.accent);
     const rawCustom = localStorage.getItem(STORAGE_KEYS.customAccent);
     const rawCurrency = localStorage.getItem(STORAGE_KEYS.currency);
 
-    const theme: ThemeMode = rawTheme === "dark" ? "dark" : "light";
-    const paletteId: PalettePresetId =
-      rawPalette && VALID_PRESETS.has(rawPalette)
-        ? (rawPalette as PalettePresetId)
-        : DEFAULT_PALETTE_ID;
+    const direction: SurfaceDirection =
+      rawDirection && VALID_DIRECTIONS.has(rawDirection)
+        ? (rawDirection as SurfaceDirection)
+        : DEFAULT_SURFACE_DIRECTION;
+    const accentId: AccentPresetId =
+      rawAccent && VALID_ACCENTS.has(rawAccent)
+        ? (rawAccent as AccentPresetId)
+        : DEFAULT_ACCENT_ID;
     const customAccent =
       rawCustom && isValidHexColor(rawCustom)
         ? rawCustom
         : DEFAULT_CUSTOM_ACCENT;
     const currency: Currency = rawCurrency === "USD" ? "USD" : "ARS";
 
-    const nextKey = `${theme}|${paletteId}|${customAccent}|${currency}`;
+    const nextKey = `${direction}|${accentId}|${customAccent}|${currency}`;
     if (nextKey === cachedKey) {
       return cachedSnapshot;
     }
 
     cachedKey = nextKey;
-    cachedSnapshot = { theme, paletteId, customAccent, currency };
+    cachedSnapshot = { direction, accentId, customAccent, currency };
     return cachedSnapshot;
   } catch {
     return SERVER_SNAPSHOT;
@@ -111,8 +122,10 @@ interface AppContextType {
   theme: ThemeMode;
   toggleTheme: () => void;
   setTheme: (next: ThemeMode) => void;
-  paletteId: PalettePresetId;
-  setPaletteId: (next: PalettePresetId) => void;
+  direction: SurfaceDirection;
+  setDirection: (next: SurfaceDirection) => void;
+  accentId: AccentPresetId;
+  setAccentId: (next: AccentPresetId) => void;
   customAccent: string;
   setCustomAccent: (hex: string) => void;
   currency: Currency;
@@ -129,9 +142,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     () => SERVER_SNAPSHOT
   );
 
+  const theme: ThemeMode = prefs.direction === "carbon-mate" ? "dark" : "light";
+
   useEffect(() => {
     const root = document.documentElement;
-    if (prefs.theme === "dark") {
+    root.setAttribute("data-direction", prefs.direction);
+
+    if (prefs.direction === "carbon-mate") {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
@@ -139,37 +156,46 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     const meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) {
-      meta.setAttribute("content", prefs.theme);
+      meta.setAttribute(
+        "content",
+        prefs.direction === "carbon-mate" ? "dark" : "light"
+      );
     }
 
-    const vars = computeThemeCssVars(
-      prefs.paletteId,
-      prefs.customAccent,
-      prefs.theme
+    const vars = computeArchitecturalCssVars(
+      prefs.direction,
+      prefs.accentId,
+      prefs.customAccent
     );
     for (const [key, val] of Object.entries(vars)) {
       root.style.setProperty(key, val);
     }
-  }, [prefs.theme, prefs.paletteId, prefs.customAccent]);
+  }, [prefs.direction, prefs.accentId, prefs.customAccent]);
 
   const value = useMemo<AppContextType>(() => {
+    const setDirection = (next: SurfaceDirection) => {
+      persistPreference(STORAGE_KEYS.direction, next);
+    };
+
     const setTheme = (next: ThemeMode) => {
-      persistPreference(STORAGE_KEYS.theme, next);
+      setDirection(next === "dark" ? "carbon-mate" : "piedra-tecnica");
     };
 
     const toggleTheme = () => {
-      setTheme(prefs.theme === "dark" ? "light" : "dark");
+      setDirection(
+        prefs.direction === "carbon-mate" ? "piedra-tecnica" : "carbon-mate"
+      );
     };
 
-    const setPaletteId = (next: PalettePresetId) => {
-      persistPreference(STORAGE_KEYS.palette, next);
+    const setAccentId = (next: AccentPresetId) => {
+      persistPreference(STORAGE_KEYS.accent, next);
     };
 
     const setCustomAccent = (hex: string) => {
       if (!isValidHexColor(hex)) return;
       try {
         localStorage.setItem(STORAGE_KEYS.customAccent, hex);
-        localStorage.setItem(STORAGE_KEYS.palette, "custom");
+        localStorage.setItem(STORAGE_KEYS.accent, "custom");
         window.dispatchEvent(new Event(PREFS_EVENT));
       } catch {
         // Ignorar errores si el almacenamiento está bloqueado
@@ -188,18 +214,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
 
     return {
-      theme: prefs.theme,
+      theme,
       toggleTheme,
       setTheme,
-      paletteId: prefs.paletteId,
-      setPaletteId,
+      direction: prefs.direction,
+      setDirection,
+      accentId: prefs.accentId,
+      setAccentId,
       customAccent: prefs.customAccent,
       setCustomAccent,
       currency: prefs.currency,
       setCurrency,
       formatPrice,
     };
-  }, [prefs]);
+  }, [prefs, theme]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

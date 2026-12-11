@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { AdrevLogo } from "@/components/brand/AdrevLogo";
 
 export const size = {
   width: 32,
@@ -16,15 +17,17 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#141413",
-          color: "#f6f5f0",
-          borderRadius: 8,
-          fontSize: 19,
-          fontWeight: 700,
-          fontFamily: "sans-serif",
+          background: "#121315",
+          borderRadius: 6,
         }}
       >
-        A
+        <AdrevLogo
+          variant="mark"
+          textColor="#efede7"
+          accentColor="#e03116"
+          width={22}
+          height={17}
+        />
       </div>
     ),
     { ...size }

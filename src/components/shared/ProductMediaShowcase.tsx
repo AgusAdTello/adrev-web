@@ -69,14 +69,14 @@ export function ProductMediaShowcase({
   if (!current) return null;
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
+    <div className="bg-card border border-border overflow-hidden">
       {/* Navegación por funciones */}
       {items.length > 1 ? (
-        <div className="border-b border-border bg-surface-elevated/45 px-4 sm:px-6 overflow-x-auto">
+        <div className="border-b border-border bg-background/60 overflow-x-auto">
           <div
             role="tablist"
             aria-label="Vistas del sistema"
-            className="flex items-center gap-1 min-w-max py-2"
+            className="flex items-stretch divide-x divide-border min-w-max"
           >
             {items.map((item, idx) => {
               const isSelected = idx === safeIndex;
@@ -90,13 +90,22 @@ export function ProductMediaShowcase({
                     setActiveIndex(idx);
                     setIsPaused(false);
                   }}
-                  className={`min-h-10 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`min-h-11 px-4 py-2.5 text-xs font-medium transition-colors cursor-pointer relative ${
                     isSelected
-                      ? "bg-primary text-primary-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-card"
+                      ? "bg-card text-foreground font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card/60"
                   }`}
                 >
+                  <span className="font-mono text-[10px] text-muted-foreground mr-1.5 tabular-nums">
+                    0{idx + 1}
+                  </span>
                   {item.label}
+                  {isSelected ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-accent"
+                    />
+                  ) : null}
                 </button>
               );
             })}
@@ -110,7 +119,7 @@ export function ProductMediaShowcase({
           <h3 className="text-sm sm:text-base font-semibold text-foreground">
             {current.title}
           </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             {current.description}
           </p>
         </div>
@@ -121,16 +130,16 @@ export function ProductMediaShowcase({
               <button
                 type="button"
                 onClick={toggleVideoPlayback}
-                className="min-h-10 inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-surface-elevated transition-colors cursor-pointer"
+                className="min-h-9 inline-flex items-center gap-1.5 border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-surface-elevated transition-colors cursor-pointer"
               >
                 {isPaused ? (
                   <>
-                    <Play className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <Play className="w-3.5 h-3.5" strokeWidth={1.6} />
                     <span>Reproducir</span>
                   </>
                 ) : (
                   <>
-                    <Pause className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <Pause className="w-3.5 h-3.5" strokeWidth={1.6} />
                     <span>Pausar</span>
                   </>
                 )}
@@ -140,40 +149,38 @@ export function ProductMediaShowcase({
             <button
               type="button"
               onClick={openLightbox}
-              className="min-h-10 inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-surface-elevated transition-colors cursor-pointer"
+              className="min-h-9 inline-flex items-center gap-1.5 border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-surface-elevated transition-colors cursor-pointer"
             >
-              <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span>Ampliar</span>
+              <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.6} />
+              <span>Ampliar captura</span>
             </button>
           </div>
         ) : null}
       </div>
 
-      {/* Área principal de imagen, video o ficha técnica sin archivo cargado */}
+      {/* Área principal de imagen, video o ficha técnica */}
       {current.src ? (
-        <div className="bg-surface-elevated/35">
+        <div className="bg-background">
           {current.type === "video" ? (
-            <div className="relative">
-              <video
-                ref={videoRef}
-                key={current.src}
-                src={current.src}
-                poster={current.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                onPlay={() => setIsPaused(false)}
-                onPause={() => setIsPaused(true)}
-                className="w-full aspect-[16/10] object-cover bg-background"
-              />
-            </div>
+            <video
+              ref={videoRef}
+              key={current.src}
+              src={current.src}
+              poster={current.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              onPlay={() => setIsPaused(false)}
+              onPause={() => setIsPaused(true)}
+              className="w-full aspect-[16/10] object-cover bg-background"
+            />
           ) : (
             <button
               type="button"
               onClick={openLightbox}
               aria-label={`Ampliar captura: ${current.title}`}
-              className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -185,7 +192,7 @@ export function ProductMediaShowcase({
           )}
         </div>
       ) : (
-        <div className="p-6 sm:p-8 bg-surface-elevated/35 space-y-6">
+        <div className="p-6 sm:p-8 bg-background/50 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
             <span className="font-mono text-xs text-brand-text">
               Vista · {current.label}
@@ -216,8 +223,8 @@ export function ProductMediaShowcase({
 
       {/* Tira de miniaturas cuando hay múltiples capturas */}
       {mediaItemsCount > 1 ? (
-        <div className="border-t border-border bg-card px-4 py-3 sm:px-6">
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+        <div className="border-t border-border bg-card">
+          <div className="grid grid-cols-3 sm:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-border">
             {items.map((item, idx) => {
               if (!item.src) return null;
               const isSelected = idx === safeIndex;
@@ -228,25 +235,31 @@ export function ProductMediaShowcase({
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Ver ${item.label}`}
                   aria-pressed={isSelected}
-                  className={`group rounded-lg border overflow-hidden text-left transition-colors cursor-pointer ${
+                  className={`group p-2 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? "border-primary ring-1 ring-primary"
-                      : "border-border opacity-75 hover:opacity-100"
+                      ? "bg-surface-elevated"
+                      : "bg-card opacity-75 hover:opacity-100"
                   }`}
                 >
-                  {item.type === "image" ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={item.src}
-                      alt=""
-                      className="w-full aspect-[16/10] object-cover object-top bg-surface-elevated"
-                    />
-                  ) : (
-                    <div className="w-full aspect-[16/10] bg-surface-elevated flex items-center justify-center font-mono text-[11px] text-muted-foreground">
-                      Video
-                    </div>
-                  )}
-                  <span className="block px-2 py-1 text-[11px] font-medium text-foreground truncate bg-card">
+                  <div
+                    className={`border overflow-hidden ${
+                      isSelected ? "border-brand-accent" : "border-border"
+                    }`}
+                  >
+                    {item.type === "image" ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.src}
+                        alt=""
+                        className="w-full aspect-[16/10] object-cover object-top bg-background"
+                      />
+                    ) : (
+                      <div className="w-full aspect-[16/10] bg-background flex items-center justify-center font-mono text-[11px] text-muted-foreground">
+                        Video
+                      </div>
+                    )}
+                  </div>
+                  <span className="block pt-1.5 text-[11px] font-medium text-foreground truncate">
                     {item.label}
                   </span>
                 </button>
@@ -256,13 +269,13 @@ export function ProductMediaShowcase({
         </div>
       ) : null}
 
-      {/* Lightbox en pantalla completa usando <dialog closedby="any"> */}
+      {/* Lightbox en pantalla completa */}
       <dialog
         ref={dialogRef}
         {...({ closedby: "any" } as Record<string, string>)}
         onClick={handleDialogClick}
         aria-labelledby={lightboxTitleId}
-        className="lightbox-dialog w-[min(94vw,1200px)] max-h-[92vh] m-auto rounded-2xl border border-border bg-card text-foreground p-0 overflow-hidden"
+        className="lightbox-dialog w-[min(95vw,1260px)] max-h-[92vh] m-auto border border-border bg-card text-foreground p-0 overflow-hidden"
       >
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5 bg-card">
           <div className="min-w-0">
@@ -284,17 +297,17 @@ export function ProductMediaShowcase({
                   type="button"
                   onClick={goPrev}
                   aria-label="Vista anterior"
-                  className="h-10 w-10 rounded-lg border border-border bg-background hover:bg-surface-elevated flex items-center justify-center cursor-pointer"
+                  className="h-9 w-9 border border-border bg-background hover:bg-surface-elevated flex items-center justify-center cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+                  <ChevronLeft className="w-4 h-4" strokeWidth={1.6} />
                 </button>
                 <button
                   type="button"
                   onClick={goNext}
                   aria-label="Siguiente vista"
-                  className="h-10 w-10 rounded-lg border border-border bg-background hover:bg-surface-elevated flex items-center justify-center cursor-pointer"
+                  className="h-9 w-9 border border-border bg-background hover:bg-surface-elevated flex items-center justify-center cursor-pointer"
                 >
-                  <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+                  <ChevronRight className="w-4 h-4" strokeWidth={1.6} />
                 </button>
               </>
             ) : null}
@@ -303,9 +316,9 @@ export function ProductMediaShowcase({
               type="button"
               onClick={closeLightbox}
               aria-label="Cerrar vista ampliada"
-              className="h-10 px-3 rounded-lg border border-border bg-background hover:bg-surface-elevated inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"
+              className="h-9 px-3 border border-border bg-background hover:bg-surface-elevated inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"
             >
-              <X className="w-4 h-4" strokeWidth={1.5} />
+              <X className="w-4 h-4" strokeWidth={1.6} />
               <span className="hidden sm:inline">Cerrar</span>
             </button>
           </div>
@@ -321,14 +334,14 @@ export function ProductMediaShowcase({
               muted
               loop
               playsInline
-              className="max-h-[78vh] w-auto max-w-full rounded-lg"
+              className="max-h-[78vh] w-auto max-w-full"
             />
           ) : current.src ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={current.src}
               alt={current.alt}
-              className="max-h-[78vh] w-auto max-w-full object-contain rounded-lg"
+              className="max-h-[78vh] w-auto max-w-full object-contain"
             />
           ) : null}
         </div>

@@ -12,64 +12,64 @@ export interface ShowcaseMediaItem {
 
 export const ADREV_ON_MEDIA: ShowcaseMediaItem[] = [
   {
-    id: "dashboard",
-    label: "Dashboard",
-    title: "Vista general y estado operativo de ADREV-ON",
-    description:
-      "Resumen del local en vivo con caja abierta, cantidad de pantallas conectadas y acceso a las sucursales.",
-    type: "image",
-    src: "/showcase/pos-online/dashboard.png",
-    alt: "Pantalla principal de ADREV-ON con estado operativo del comercio",
-  },
-  {
     id: "pos",
     label: "Punto de Venta",
-    title: "Mostrador web con cambio de cajero por PIN",
+    title: "Mostrador en vivo cobrando con cambio rápido de cajero por PIN",
     description:
-      "Cobro ágil desde el navegador con selección de medios de pago y rotación de cajero sin cerrar sesión.",
+      "Ticket en curso con búsqueda por código EAN o nombre, artículos pesables por kilo, combinación de medios de pago y atajo F9 para emitir comprobante térmico.",
     type: "image",
     src: "/showcase/pos-online/pos-mostrador.png",
-    alt: "Módulo de Punto de Venta de ADREV-ON",
+    alt: "Pantalla real de Punto de Venta de adrev.on cobrando productos",
   },
   {
     id: "inventario",
     label: "Inventario",
-    title: "Stock multi-sucursal y permisos por rol",
+    title: "Catálogo real con alertas de stock mínimo, márgenes y listas de precios",
     description:
-      "Control de existencias por sucursal, alertas de reposición y costos ocultos para el rol empleado.",
+      "Existencias en unidades o kilos, valuación del depósito a costo y venta, aumentos masivos por rubro y costos ocultos para empleados (fondo Pinea Nórdico).",
     type: "image",
     src: "/showcase/pos-online/inventario.png",
-    alt: "Módulo de Inventario y control RBAC en ADREV-ON",
-  },
-  {
-    id: "caja",
-    label: "Caja y Turnos",
-    title: "Arqueo ciego de caja y movimientos del turno",
-    description:
-      "El cajero declara el efectivo contado al cierre sin ver el monto esperado por sistema.",
-    type: "image",
-    src: "/showcase/pos-online/caja-turnos.png",
-    alt: "Módulo de Caja y Turnos con arqueo ciego en ADREV-ON",
+    alt: "Módulo real de Inventario con 56 productos y alertas en adrev.on",
   },
   {
     id: "estadisticas",
     label: "Estadísticas",
-    title: "Facturación, ticket promedio y márgenes reales",
+    title: "Curvas reales de facturación, ganancia neta y medios de cobro",
     description:
-      "Comparativa por período y participación de cada sucursal visible únicamente para dueños y administradores.",
+      "Evolución diaria, ticket promedio, margen real descontando costo de reposición y ranking por cajero visible solo para dueños (fondo Helion Ámbar).",
     type: "image",
     src: "/showcase/pos-online/estadisticas.png",
-    alt: "Panel de estadísticas y ventas por sucursal en ADREV-ON",
+    alt: "Panel real de estadísticas y gráficos de 30 días en adrev.on",
   },
   {
-    id: "planes",
-    label: "Personalización",
-    title: "Planes y calculadora de pantallas simultáneas",
+    id: "caja",
+    label: "Caja y Turnos",
+    title: "Turno abierto con fondo inicial, gastos, retiros y arqueo ciego",
     description:
-      "Simulador público en ARS y USD para ajustar pantallas, dueños, encargados y cajeros según tu operación.",
+      "Seguimiento del efectivo esperado en cajón. Al cerrar turno, el cajero declara lo contado sin ver el saldo teórico del sistema.",
     type: "image",
-    src: "/showcase/pos-online/planes.png",
-    alt: "Calculadora interactiva de planes y pantallas en ADREV-ON",
+    src: "/showcase/pos-online/caja-turnos.png",
+    alt: "Módulo real de Caja y Turnos abiertos en Casa Central dentro de adrev.on",
+  },
+  {
+    id: "apariencia",
+    label: "Fondos y Color",
+    title: "Estudio de apariencia con fondos incluidos y colorimetría adaptativa",
+    description:
+      "Cinco fondos curados (Bosque Silvae, Pinea Nórdico, Helion Ámbar, Basalto Studio y Cumbres Claras) o imagen propia: la interfaz extrae los colores sola con contraste WCAG.",
+    type: "image",
+    src: "/showcase/pos-online/apariencia.png",
+    alt: "Panel Fondo y Glassmorphism abierto en adrev.on con Bosque Silvae activo",
+  },
+  {
+    id: "dashboard",
+    label: "Panel y Pantallas",
+    title: "Control de pantallas simultáneas, sucursales y PIN de mostrador",
+    description:
+      "Estado general de la empresa, cupo de dispositivos conectados en paralelo con cierre remoto, aislamiento RLS y accesos por rol.",
+    type: "image",
+    src: "/showcase/pos-online/dashboard.png",
+    alt: "Panel principal interno de adrev.on con estado operativo",
   },
 ];
 
@@ -83,7 +83,7 @@ export const POS_ESCRITORIO_MEDIA: ShowcaseMediaItem[] = [
     type: "image",
     // Reemplazar null por "/showcase/pos-escritorio/mostrador.webp" o .mp4
     src: null,
-    alt: "Pantalla de cobro de ADREV POS Escritorio",
+    alt: "Pantalla de cobro de adrev.pos Escritorio",
     specs: [
       "Búsqueda instantánea por nombre o código de barras",
       "Cálculo automático de importe para artículos pesables por gramo o kilo",
@@ -99,7 +99,7 @@ export const POS_ESCRITORIO_MEDIA: ShowcaseMediaItem[] = [
     type: "image",
     // Reemplazar null por "/showcase/pos-escritorio/stock.webp" o .mp4
     src: null,
-    alt: "Gestión de stock en ADREV POS Escritorio",
+    alt: "Gestión de stock en adrev.pos Escritorio",
     specs: [
       "Alertas visuales cuando un artículo alcanza el stock mínimo definido",
       "Ajustes de inventario auditados con usuario y fecha",
@@ -115,7 +115,7 @@ export const POS_ESCRITORIO_MEDIA: ShowcaseMediaItem[] = [
     type: "image",
     // Reemplazar null por "/showcase/pos-escritorio/reportes.webp" o .mp4
     src: null,
-    alt: "Reportes exportables a Excel en ADREV POS Escritorio",
+    alt: "Reportes exportables a Excel en adrev.pos Escritorio",
     specs: [
       "Filtros por rango de fechas, usuario o medio de cobro",
       "Descarga directa a planilla Excel para contabilidad",
@@ -131,7 +131,7 @@ export const POS_ESCRITORIO_MEDIA: ShowcaseMediaItem[] = [
     type: "image",
     // Reemplazar null por "/showcase/pos-escritorio/cierre-caja.webp" o .mp4
     src: null,
-    alt: "Cierre de caja en ADREV POS Escritorio",
+    alt: "Cierre de caja en adrev.pos Escritorio",
     specs: [
       "Registro de caja inicial, ingresos, gastos y retiros",
       "Resumen automático al cerrar el turno sin cálculos manuales",

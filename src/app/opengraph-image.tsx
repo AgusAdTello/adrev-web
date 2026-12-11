@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { AdrevLogo } from "@/components/brand/AdrevLogo";
 
 export const alt =
-  "ADREV — Páginas Web, Catálogos Mayoristas y Sistemas POS (ADREV-ON y Escritorio)";
+  "adrev. — Páginas Web, Catálogos Mayoristas y Sistemas POS (adrev.on y adrev.pos)";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,72 +18,78 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "#f6f5f0",
-          color: "#141413",
+          background: "#121315",
+          color: "#efede7",
           fontFamily: "sans-serif",
-          borderTop: "10px solid #141413",
         }}
       >
-        {/* Cabecera */}
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        {/* Banda Superior Carbón */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "56px 72px 44px 72px",
+            borderBottom: "1px solid rgba(239, 237, 231, 0.16)",
+          }}
+        >
           <div
             style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              background: "#141413",
-              color: "#f6f5f0",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              fontSize: 26,
-              fontWeight: 700,
+              justifyContent: "space-between",
             }}
           >
-            A
+            <AdrevLogo
+              variant="full"
+              textColor="#efede7"
+              accentColor="#e03116"
+              width={255}
+              height={74}
+            />
+            <span
+              style={{
+                fontSize: 18,
+                color: "#a09e96",
+                letterSpacing: 1.5,
+                textTransform: "uppercase",
+              }}
+            >
+              Web & Sistemas POS
+            </span>
           </div>
-          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.5 }}>
-            ADREV
-          </span>
-        </div>
 
-        {/* Propuesta principal */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 56,
+              fontSize: 52,
               fontWeight: 700,
               lineHeight: 1.06,
-              letterSpacing: -1.8,
+              letterSpacing: -1.6,
               maxWidth: 980,
+              color: "#efede7",
             }}
           >
-            Páginas web y sistemas de ventas hechos para trabajar sin vueltas
-          </div>
-          <div style={{ fontSize: 25, color: "#585752", maxWidth: 900 }}>
-            Catálogos mayoristas, ADREV-ON multi-sucursal y POS Escritorio sin
-            internet.
+            Páginas web y sistemas de ventas hechos para trabajar sin vueltas.
           </div>
         </div>
 
-        {/* Pie */}
+        {/* Banda Inferior Piedra */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(20, 20, 19, 0.14)",
-            paddingTop: 24,
+            padding: "28px 72px",
+            background: "#e6e3da",
+            color: "#141413",
             fontSize: 22,
-            color: "#1d4ed8",
             fontWeight: 600,
           }}
         >
-          <span>adrev.vercel.app · adrev-on.vercel.app</span>
-          <span style={{ color: "#585752", fontWeight: 500 }}>
-            Buenos Aires, Argentina
+          <span>Catálogos mayoristas · adrev.on online · adrev.pos Windows</span>
+          <span style={{ color: "#e03116", fontWeight: 700 }}>
+            adrev.vercel.app
           </span>
         </div>
       </div>

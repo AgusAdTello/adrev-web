@@ -28,9 +28,11 @@ Sitio comercial de **ADREV** (Desarrollo Web y Sistemas de Gestión POS en Bueno
   - `src/types/agency.ts` y `src/context/AppContext.tsx` (estado persistido vía `useSyncExternalStore`, sin `setState` síncrono en `useEffect`).
 
 ## Sistema de diseño (Ver `DESIGN.md`)
-- **Primera impresión y tokens**: preset por defecto `grafito-hueso` en modo claro (`#f6f5f0` / `#141413` / `#1d4ed8`). Glassmorphism restringido solo a navegación flotante (`.glass-pill`) y popovers/avisos flotantes (`.glass-floating`). El resto de tarjetas usa superficies sólidas limpias (`bg-card border border-border`).
-- **Prohibiciones Anti-AI Slop**: no crear demos falsas dibujadas en código, no usar badges píldora con puntos titilando en el hero, no usar grillas de 3 tarjetas clonadas con íconos en cajas de color y no aplicar `hover:scale` ni sombras luminosas.
+- **Identidad unificada y direcciones de superficie**: SVG puro compartido (`src/components/brand/AdrevLogo.tsx`: `mark`, `full`, `on`, `pos`) con punto dinámico `■` en `var(--brand-accent, #e03116)`. Dirección por defecto **C (`contraste-bloques`)** alternando bandas Carbón (`#121315`) y Piedra (`#e6e3da`) con grilla estructural de bordes `1px` compartidos (`divide-x`/`divide-y`), además de **A (`carbon-mate`)** y **B (`piedra-tecnica`)** y acento personalizable desde `PalettePicker`.
+- **Botones principales en tinta sólida**: `--primary` (`#141413` sobre piedra, `#efede7` sobre carbón). No usar gradientes, blurs neón ni demos dibujadas en código.
+- **Capturas reales**: `src/config/showcaseMedia.ts` apunta a las 6 capturas internas reales de `adrev.on` en `public/showcase/pos-online/` (`pos-mostrador.png`, `inventario.png`, `estadisticas.png`, `caja-turnos.png`, `apariencia.png`, `dashboard.png`).
 - **Copywriting**: español argentino natural y directo (`humanizer`). Sin clichés de agencia, sin guiones largos repetitivos y sin signos de exclamación en UI.
+- **Archivos protegidos**: no alterar la lógica ni validaciones de `src/app/api/contact/route.ts`, `src/components/shared/ContactForm.tsx` ni `src/components/sections/CotizadorWebView.tsx`.
 
 ## Seguridad y API
 - Mantener en `next.config.ts` los headers de seguridad incluyendo `media-src 'self'` en CSP para los videos locales en `public/showcase/`.

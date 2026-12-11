@@ -1,14 +1,9 @@
+import type { AccentPresetId, SurfaceDirection } from "@/lib/theme/colorimetry";
+
 export type Currency = "ARS" | "USD";
 export type ThemeMode = "dark" | "light";
 
-export type PalettePresetId =
-  | "grafito-hueso"
-  | "monocromo"
-  | "obsidiana-cian"
-  | "grafito-ambar"
-  | "noche-violeta"
-  | "arena-coral"
-  | "custom";
+export type { SurfaceDirection, AccentPresetId };
 
 export interface NavLinkItem {
   href: string;

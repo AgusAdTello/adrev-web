@@ -13,7 +13,7 @@ export const brandConfig = {
     slogan:
       "Páginas web a medida, catálogos mayoristas y sistemas de punto de venta (online con ADREV-ON y offline para PC).",
     whatsapp: "5491173568035",
-    email: "telloagustinadriel@gmail.com",
+    email: "info.adrev.arg@gmail.com",
     location: "Buenos Aires, Argentina",
     siteUrl: "https://adrev.vercel.app",
   },

@@ -30,7 +30,7 @@ export const brandConfig = {
         code: "inicial",
         name: "Plan Inicial",
         tagline:
-          "Para comercios con 1 o 2 cajas o mostrador más celular del dueño.",
+          "Para comercios con 1 o 2 cajas o mostrador más celular del dueño. Incluye 7 días de prueba gratis.",
         baseScreens: 2,
         screensLabel: "2 pantallas simultáneas",
         priceARS: 24000,
@@ -38,6 +38,7 @@ export const brandConfig = {
         includedOwners: 1,
         includedManagers: 1,
         includedEmployees: 2,
+        trialDays: 7,
       },
       {
         code: "profesional",

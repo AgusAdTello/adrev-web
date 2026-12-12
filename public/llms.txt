@@ -5,7 +5,7 @@
 ## Productos y servicios
 
 - [Inicio](https://adrev.vercel.app/): Resumen de soluciones web, demo interactiva del ecosistema y contacto directo.
-- [ADREV-ON — Sistema POS Web](https://adrev-on.vercel.app/): Plataforma SaaS multi-sucursal con mostrador web, inventario RBAC, arqueo ciego de caja, cambio rápido por PIN y simulador de planes en https://adrev-on.vercel.app/planes.
+- [ADREV-ON — Sistema POS Web](https://adrev-on.vercel.app/): Plataforma SaaS multi-sucursal con mostrador web, inventario RBAC, arqueo ciego de caja, acceso individual por usuario y contraseña, 7 días gratis en Plan Inicial y simulador de planes (mensual o anual -15%) en https://adrev-on.vercel.app/planes.
 - [ADREV-ON en ADREV Web](https://adrev.vercel.app/pos-online): Detalle comercial, módulos interactivos y comparativa de planes en ARS y USD.
 - [Diseño de Páginas Web y Catálogos](https://adrev.vercel.app/desarrollo-web): Sitios de presentación, catálogos con pedido a WhatsApp y listas mayoristas actualizables desde Excel.
 - [Sistema de Gestión POS Escritorio](https://adrev.vercel.app/pos-escritorio): Programa instalable para Windows que funciona 100% sin internet, con artículos por unidad o por kilo y tickets PDF.

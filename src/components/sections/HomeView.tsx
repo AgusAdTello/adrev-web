@@ -23,7 +23,7 @@ export function HomeView() {
       logoVariant: "on" as const,
       title: "adrev.on",
       description:
-        "Mostrador desde cualquier navegador, stock entre sucursales, pesables por kilo, arqueo ciego de caja y cambio de cajero por PIN.",
+        "Mostrador desde cualquier navegador, stock entre sucursales, pesables por kilo, arqueo ciego y usuario propio por empleado (7 días gratis en Plan Inicial).",
       priceLabel: "Desde",
       price: `${formatPrice(24000, 22)} / mes`,
       primaryLabel: "Abrir adrev.on",
@@ -73,7 +73,7 @@ export function HomeView() {
       code: "02",
       label: "adrev.on (POS Web)",
       value: `Desde ${formatPrice(24000, 22)} / mes`,
-      detail: "Pantallas simultáneas, multi-sucursal y caja con arqueo ciego.",
+      detail: "7 días gratis en Plan Inicial · 15% OFF anual · Arqueo ciego.",
     },
     {
       code: "03",

@@ -22,9 +22,9 @@ const ARCHITECTURE_ITEMS = [
   },
   {
     index: "03",
-    title: "Cambio de cajero por PIN de 4 dígitos",
+    title: "Usuario y clave propios por empleado",
     description:
-      "Dos o más empleados pueden turnarse en la misma computadora en segundos dejando registrado quién cobró cada ticket.",
+      "Cada cajero ingresa con su usuario y contraseña para operar solo con sus permisos, con cambio rápido de sesión desde la barra superior.",
   },
   {
     index: "04",
@@ -110,8 +110,8 @@ export function PosOnlineView() {
                 Pagás según las pantallas simultáneas que usás
               </h2>
               <p className="text-sm text-muted-foreground">
-                En la calculadora de adrev.on podés sumar pantallas, dueños,
-                encargados o cajeros adicionales.
+                7 días de prueba gratis exclusivos en Plan Inicial. Además podés pagar mensual o{" "}
+                <strong className="font-semibold text-foreground">anual con 15% OFF</strong> y sumar pantallas o roles.
               </p>
             </div>
 
@@ -142,10 +142,15 @@ export function PosOnlineView() {
                   className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center"
                 >
                   <div className="lg:col-span-4 space-y-1.5">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="text-lg font-bold text-foreground">
                         {plan.name}
                       </h3>
+                      {plan.trialDays && plan.trialDays > 0 ? (
+                        <span className="border border-border bg-brand-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-text">
+                          {plan.trialDays} días gratis
+                        </span>
+                      ) : null}
                       {plan.highlighted ? (
                         <span className="border border-border bg-brand-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-text">
                           Recomendado

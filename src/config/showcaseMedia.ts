@@ -14,7 +14,7 @@ export const ADREV_ON_MEDIA: ShowcaseMediaItem[] = [
   {
     id: "pos",
     label: "Punto de Venta",
-    title: "Mostrador en vivo cobrando con cambio rápido de cajero por PIN",
+    title: "Mostrador en vivo cobrando con sesión individual por cajero",
     description:
       "Ticket en curso con búsqueda por código EAN o nombre, artículos pesables por kilo, combinación de medios de pago y atajo F9 para emitir comprobante térmico.",
     type: "image",
@@ -64,7 +64,7 @@ export const ADREV_ON_MEDIA: ShowcaseMediaItem[] = [
   {
     id: "dashboard",
     label: "Panel y Pantallas",
-    title: "Control de pantallas simultáneas, sucursales y PIN de mostrador",
+    title: "Control de pantallas simultáneas, sucursales y equipo",
     description:
       "Estado general de la empresa, cupo de dispositivos conectados en paralelo con cierre remoto, aislamiento RLS y accesos por rol.",
     type: "image",

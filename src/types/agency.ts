@@ -57,5 +57,6 @@ export interface AdrevOnPlan {
   includedOwners: number;
   includedManagers: number;
   includedEmployees: number;
+  trialDays?: number;
   highlighted?: boolean;
 }
